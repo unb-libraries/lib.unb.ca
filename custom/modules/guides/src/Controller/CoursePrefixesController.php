@@ -69,7 +69,8 @@ class CoursePrefixesController extends ControllerBase {
     sort($unmatched, SORT_STRING);
 
     $build['description'] = [
-      '#markup' => '<p>' . $this->t('Course prefixes with a guide that is the default D2L link for that prefix (a course link with only a prefix set, on a published guide). If more than one guide is listed for a prefix, the first is the one D2L will link to.') . '</p>',
+      '#markup' => '<p>' . $this->t('In the UNB Libraries D2L widget, the following course <strong>prefixes</strong> (e.g., HIST) will link to the following Guides when there are no existing course guides.') . '</p>'
+      . '<p>' . $this->t('Multiple prefixes (e.g., ENR, ENVM, ENVS and FOR) may link to the same default guide, but a prefix can link to only one guide at a time.') . '</p>',
     ];
 
     $build['filter'] = $this->buildFilter();
