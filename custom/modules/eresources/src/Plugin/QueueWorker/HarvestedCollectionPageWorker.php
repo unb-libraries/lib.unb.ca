@@ -5,6 +5,7 @@ namespace Drupal\eresources\Plugin\QueueWorker;
 use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Queue\QueueWorkerBase;
+use Drupal\Core\Site\Settings;
 use Drupal\datetime\Plugin\Field\FieldType\DateTimeItemInterface;
 use Drupal\oclc_api\Oclc\OclcAuthorizationInterface;
 use Drupal\oclc_api\Plugin\oclc\OclcApiManagerInterface;
@@ -65,6 +66,11 @@ class HarvestedCollectionPageWorker extends QueueWorkerBase implements Container
    * {@inheritDoc}
    */
   public function processItem($data) {
+    // Harvesting only runs where enabled in settings.php (prod).
+    if (!Settings::get('eresources_harvest_enabled', FALSE)) {
+      return;
+    }
+
     $collection_id = $data['#collection_id'];
     unset($data['#collection_id']);
 
