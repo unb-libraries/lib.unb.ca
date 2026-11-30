@@ -6,7 +6,7 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Link;
 
 /**
- * Lists course prefixes and the guide each one links to from D2L.
+ * Lists course prefixes / course links and the guides they link to from D2L.
  */
 class CoursePrefixesController extends ControllerBase {
 
@@ -95,6 +95,80 @@ class CoursePrefixesController extends ControllerBase {
     ];
 
     $build['#attached']['library'][] = 'guides/course-prefixes';
+
+    $build['#cache'] = [
+      'tags' => [
+        'course_link_list',
+        'guide_list',
+      ],
+    ];
+
+    return $build;
+  }
+
+  /**
+   * Build the "Course Linking" page: all links that are not prefix-only.
+   */
+  public function courseLinks() {
+    $courseLinkStorage = $this->entityTypeManager()->getStorage('course_link');
+
+    $query = $courseLinkStorage->getQuery()->accessCheck(FALSE)
+      ->condition('guide.entity.status', 1)
+      ->sort('prefix')
+      ->sort('course_number')
+      ->sort('year')
+      ->sort('term')
+      ->sort('campus')
+      ->sort('section')
+      ->sort('exact_name')
+      ->sort('id');
+    $nonPrefix = $query->orConditionGroup();
+    foreach (self::NON_PREFIX_FIELDS as $field) {
+      $nonPrefix->exists($field);
+    }
+    $query->condition($nonPrefix);
+    $courseLinks = $courseLinkStorage->loadMultiple($query->execute());
+
+    $rows = [];
+    foreach ($courseLinks as $courseLink) {
+      $guide = $courseLink->guide->entity;
+      if (!$guide) {
+        continue;
+      }
+      $url = $guide->toUrl('canonical', ['absolute' => TRUE]);
+      $rows[] = [
+        $courseLink->prefix->value,
+        $courseLink->course_number->value,
+        $courseLink->year->value,
+        $courseLink->term->value,
+        $courseLink->campus->value,
+        $courseLink->section->value,
+        $courseLink->exact_name->value,
+        $guide->label(),
+        Link::fromTextAndUrl($url->toString(), $url),
+      ];
+    }
+
+    $build['description'] = [
+      '#markup' => '<p>' . $this->t('Course links on published guides that target specific courses (course number, year, term, campus, section or exact D2L name), rather than a whole prefix.') . '</p>',
+    ];
+
+    $build['links'] = [
+      '#type' => 'table',
+      '#header' => [
+        $this->t('Prefix'),
+        $this->t('Course Number'),
+        $this->t('Year'),
+        $this->t('Term'),
+        $this->t('Campus'),
+        $this->t('Section'),
+        $this->t('Exact Name'),
+        $this->t('Guide'),
+        $this->t('Link'),
+      ],
+      '#rows' => $rows,
+      '#empty' => $this->t('No guides are linked to specific courses.'),
+    ];
 
     $build['#cache'] = [
       'tags' => [

@@ -84,6 +84,13 @@ guides.course_prefixes:
     _title: 'Current Course Prefixes'
   requirements:
     _permission: 'create guide entities'
+guides.course_prefixes.course_links:
+  path: '/admin/guides/course-prefixes/course-links'
+  defaults:
+    _controller: '\Drupal\guides\Controller\CoursePrefixesController::courseLinks'
+    _title: 'Current Course Prefixes'
+  requirements:
+    _permission: 'create guide entities'
 guides.admin_tools:
   path: '/admin/guides/admin_tools'
   defaults:
