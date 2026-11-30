@@ -3,6 +3,7 @@
 namespace Drupal\eresources\Plugin\QueueWorker;
 
 use Drupal\Core\Logger\LoggerChannelInterface;
+use Drupal\Core\Site\Settings;
 use Drupal\oclc_api\Oclc\OclcAuthorizationInterface;
 use Drupal\oclc_api\Plugin\oclc\OclcApiManagerInterface;
 use Drupal\oclc_api\Plugin\oclc\OclcPluginManagerTrait;
@@ -57,6 +58,11 @@ class HarvestedCollectionSyncWorker extends TaskQueueWorkerBase {
    * {@inheritDoc}
    */
   public function run(QueueItem $item) {
+    // Harvesting only runs where enabled in settings.php (prod).
+    if (!Settings::get('eresources_harvest_enabled', FALSE)) {
+      return;
+    }
+
     $api = $this->oclcApi('worldcat_knowledge_base_v2', ['authorization' => $this->oclcAuthorization]);
     $queue = \Drupal::queue('eresources_harvested_collection_page');
     $perPage = 50;
