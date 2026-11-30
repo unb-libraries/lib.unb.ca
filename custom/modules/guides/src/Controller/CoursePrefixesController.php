@@ -72,6 +72,8 @@ class CoursePrefixesController extends ControllerBase {
       '#markup' => '<p>' . $this->t('Course prefixes with a guide that is the default D2L link for that prefix (a course link with only a prefix set, on a published guide). If more than one guide is listed for a prefix, the first is the one D2L will link to.') . '</p>',
     ];
 
+    $build['filter'] = $this->buildFilter();
+
     $build['matched'] = [
       '#type' => 'table',
       '#header' => [
@@ -80,6 +82,7 @@ class CoursePrefixesController extends ControllerBase {
         $this->t('Link'),
       ],
       '#rows' => $rows,
+      '#attributes' => ['class' => ['course-prefixes-filterable']],
       '#empty' => $this->t('No guides are linked to a course prefix.'),
     ];
 
@@ -90,7 +93,7 @@ class CoursePrefixesController extends ControllerBase {
     $build['unmatched'] = [
       '#theme' => 'item_list',
       '#items' => $unmatched,
-      '#attributes' => ['class' => ['course-prefixes-unmatched']],
+      '#attributes' => ['class' => ['course-prefixes-unmatched', 'course-prefixes-filterable']],
       '#empty' => $this->t('Every known course prefix has a guide.'),
     ];
 
@@ -153,6 +156,8 @@ class CoursePrefixesController extends ControllerBase {
       '#markup' => '<p>' . $this->t('Course links on published guides that target specific courses (course number, year, term, campus, section or exact D2L name), rather than a whole prefix.') . '</p>',
     ];
 
+    $build['filter'] = $this->buildFilter();
+
     $build['links'] = [
       '#type' => 'table',
       '#header' => [
@@ -167,8 +172,11 @@ class CoursePrefixesController extends ControllerBase {
         $this->t('Link'),
       ],
       '#rows' => $rows,
+      '#attributes' => ['class' => ['course-prefixes-filterable']],
       '#empty' => $this->t('No guides are linked to specific courses.'),
     ];
+
+    $build['#attached']['library'][] = 'guides/course-prefixes';
 
     $build['#cache'] = [
       'tags' => [
@@ -178,6 +186,24 @@ class CoursePrefixesController extends ControllerBase {
     ];
 
     return $build;
+  }
+
+  /**
+   * Text box that filters the rows of the page's tables and lists.
+   *
+   * @return array
+   *   A render array.
+   */
+  protected function buildFilter() {
+    return [
+      '#type' => 'search',
+      '#title' => $this->t('Filter'),
+      '#description' => $this->t('Show only rows containing this text, e.g. a prefix or guide name.'),
+      '#attributes' => [
+        'class' => ['course-prefixes-filter'],
+        'autocomplete' => 'off',
+      ],
+    ];
   }
 
   /**

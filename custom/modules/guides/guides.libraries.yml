@@ -72,3 +72,8 @@ course-prefixes:
   css:
     theme:
       css/course-prefixes.css: {}
+  js:
+    js/course-prefixes.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
