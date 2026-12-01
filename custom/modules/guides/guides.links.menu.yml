@@ -23,8 +23,8 @@ system.admin.unblib.guides.guide.clone:
   parent: system.admin.unblib.guides
   weight: 0
 system.admin.unblib.guides.course_prefixes:
-  title: Current Course Prefixes
-  description: 'Course prefixes and their default D2L guide.'
+  title: D2L Prefix and Course Linking
+  description: 'Summary of D2L linking for prefixes and course guides.'
   route_name: guides.course_prefixes
   parent: system.admin.unblib.guides
   weight: 8
