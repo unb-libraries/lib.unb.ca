@@ -78,7 +78,6 @@ module:
   key: 0
   language: 0
   layout_builder: 0
-  layout_builder_expose_all_field_blocks: 0
   layout_discovery: 0
   lib_core: 0
   lib_unb_ca_page_text_content: 0
