@@ -151,6 +151,7 @@ module:
   views_slideshow: 0
   views_slideshow_cycle: 0
   webform: 0
+  webform_submission_log: 0
   webform_templates: 0
   webform_ui: 0
   workflows: 0
