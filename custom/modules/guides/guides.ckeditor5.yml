@@ -31,12 +31,12 @@ guides_wc_search:
     plugins:
       - guides.WcSearch
   drupal:
-    label: UNB WorldCat search
+    label: WorldCat search
     library: guides/ckeditor5
     admin_library: guides/ckeditor5.admin
     toolbar_items:
       wcSearch:
-        label: UNB WorldCat
+        label: WorldCat
     elements:
       - <div class="wc-search">
 

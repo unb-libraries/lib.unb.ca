@@ -14,7 +14,7 @@ const WcSearch = createPlaceholderWidget({
   cssClass: 'wc-search',
   imgSrc: '/modules/custom/guides/img/wc-search-placeholder.png',
   toolbarItem: 'wcSearch',
-  label: 'UNB WorldCat',
+  label: 'WorldCat',
   icon: wcSearchIcon,
 });
 
