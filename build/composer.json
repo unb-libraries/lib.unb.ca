@@ -345,6 +345,7 @@
     "drupal/footnotes": "^4@RC",
     "drupal/google_analytics": "^4",
     "drupal/health_check": "^3",
+    "drupal/history": "^1",
     "drupal/honeypot": "^2",
     "drupal/inline_entity_form": "^3",
     "drupal/jquery_deprecated_functions": "^1",
