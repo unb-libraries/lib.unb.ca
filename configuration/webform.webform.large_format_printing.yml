@@ -1,12 +1,7 @@
 uuid: 0c5e05a8-9caa-41b2-b6b6-ed5b6478aa2d
 langcode: en
 status: open
-dependencies:
-  module:
-    - antibot
-third_party_settings:
-  antibot:
-    antibot: true
+dependencies: {  }
 weight: 0
 open: null
 close: null
@@ -15,7 +10,7 @@ template: false
 archive: false
 id: large_format_printing
 title: 'Large Format/Poster Printing Request'
-description: 'An online submission form for patrons to submit requests for large format printing at the HIL.'
+description: '<p>An online submission form for patrons to submit requests for large format printing at the HIL.</p>'
 categories: {  }
 elements: |-
   wrapper:
