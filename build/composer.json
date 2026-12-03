@@ -323,6 +323,8 @@
     "drupal/chosen": "^5",
     "drupal/ckeditor_codemirror": "^3",
     "drupal/ckeditor5_icons": "^1",
+    "drupal/ckeditor5_plugin_pack": "^1",
+    "drupal/ckeditor5_premium_features": "^1",
     "drupal/colorbox": "^2",
     "drupal/core": "^11",
     "drupal/core-composer-scaffold": "^11",

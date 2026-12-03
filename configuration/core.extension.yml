@@ -18,6 +18,12 @@ module:
   chosen_lib: 0
   ckeditor5: 0
   ckeditor5_icons: 0
+  ckeditor5_plugin_pack: 0
+  ckeditor5_plugin_pack_find_and_replace: 0
+  ckeditor5_plugin_pack_font: 0
+  ckeditor5_plugin_pack_free_wproofreader: 0
+  ckeditor5_premium_features: 0
+  ckeditor5_premium_features_wproofreader: 0
   ckeditor_codemirror: 0
   colorbox: 0
   comment: 0
