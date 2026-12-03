@@ -3,4 +3,5 @@ _core:
 form_ids:
   - ''
   - webform_submission_material_retrieval_add_form
+  - webform_submission_purchase_suggestion_add_form
 show_form_ids: false
