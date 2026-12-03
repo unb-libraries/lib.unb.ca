@@ -5,6 +5,8 @@
 
 import Eresources from './eresources';
 import createPlaceholderWidget from './placeholderwidget';
+import wcSearchIcon from '../../../../icons/wc-search.svg';
+import sciFreeIcon from '../../../../icons/scifree.svg';
 
 const WcSearch = createPlaceholderWidget({
   pluginName: 'WcSearch',
@@ -13,6 +15,7 @@ const WcSearch = createPlaceholderWidget({
   imgSrc: '/modules/custom/guides/img/wc-search-placeholder.png',
   toolbarItem: 'wcSearch',
   label: 'UNB WorldCat',
+  icon: wcSearchIcon,
 });
 
 const SciFree = createPlaceholderWidget({
@@ -22,6 +25,7 @@ const SciFree = createPlaceholderWidget({
   imgSrc: '/modules/custom/guides/img/scifree-placeholder.png',
   toolbarItem: 'sciFree',
   label: 'SciFree',
+  icon: sciFreeIcon,
 });
 
 export default {
