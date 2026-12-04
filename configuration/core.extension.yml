@@ -19,6 +19,12 @@ module:
   chosen_lib: 0
   ckeditor5: 0
   ckeditor5_icons: 0
+  ckeditor5_plugin_pack: 0
+  ckeditor5_plugin_pack_find_and_replace: 0
+  ckeditor5_plugin_pack_font: 0
+  ckeditor5_plugin_pack_free_wproofreader: 0
+  ckeditor5_premium_features: 0
+  ckeditor5_premium_features_wproofreader: 0
   ckeditor_codemirror: 0
   colorbox: 0
   comment: 0
@@ -52,13 +58,11 @@ module:
   field_formatter_class: 0
   field_group: 0
   field_permissions: 0
-  field_ui: 0
   file: 0
   file_management: 0
   filter: 0
   fogbugz_api: 0
   fontawesome: 0
-  fontawesome_iconpicker_widget: 0
   footnotes: 0
   gapi: 0
   google_analytics: 0
@@ -80,7 +84,6 @@ module:
   key: 0
   language: 0
   layout_builder: 0
-  layout_builder_expose_all_field_blocks: 0
   layout_discovery: 0
   lib_core: 0
   lib_unb_ca_page_text_content: 0
@@ -153,6 +156,7 @@ module:
   views_slideshow: 0
   views_slideshow_cycle: 0
   webform: 0
+  webform_submission_log: 0
   webform_templates: 0
   webform_ui: 0
   workflows: 0

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4e4abcbd8532d8cde130501b605d451d",
+    "content-hash": "c57f3d77e2674bd71accde0bec4469c2",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1687,17 +1687,17 @@
         },
         {
             "name": "drupal/allowed_formats",
-            "version": "3.0.1",
+            "version": "3.0.2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/allowed_formats.git",
-                "reference": "3.0.1"
+                "reference": "3.0.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/allowed_formats-3.0.1.zip",
-                "reference": "3.0.1",
-                "shasum": "9dfaed3ab8425ee94146914fdb492cefc6c6bb4d"
+                "url": "https://ftp.drupal.org/files/projects/allowed_formats-3.0.2.zip",
+                "reference": "3.0.2",
+                "shasum": "af07b22a30c907d129826c806eccbdb7eb7df8b0"
             },
             "require": {
                 "drupal/core": "^10.1 || ^11"
@@ -1708,8 +1708,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "3.0.1",
-                    "datestamp": "1723158950",
+                    "version": "3.0.2",
+                    "datestamp": "1796235119",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -1744,11 +1744,15 @@
             ],
             "description": "Hides info about the selected text format. The 'allowed formats' functionality has been moved to core since Drupal 10.1.0.",
             "homepage": "https://www.drupal.org/project/allowed_formats",
+            "keywords": [
+                "Content editing experience",
+                "Minimally maintained"
+            ],
             "support": {
                 "source": "http://cgit.drupalcode.org/allowed_formats",
                 "issues": "https://www.drupal.org/project/issues/allowed_formats"
             },
-            "published-time": "2024-08-08T23:15:42+00:00"
+            "published-time": "2026-12-02T15:25:17+00:00"
         },
         {
             "name": "drupal/antibot",
@@ -1930,6 +1934,10 @@
                 {
                     "name": "smustgrave",
                     "homepage": "https://www.drupal.org/user/3252890"
+                },
+                {
+                    "name": "svicer",
+                    "homepage": "https://www.drupal.org/user/2819831"
                 }
             ],
             "description": "Replaces the Views default single- or multi-select boxes with more advanced options.",
@@ -2360,6 +2368,141 @@
                 "issues": "https://drupal.org/project/issues/ckeditor5_icons"
             },
             "published-time": "2026-07-05T16:05:07+00:00"
+        },
+        {
+            "name": "drupal/ckeditor5_plugin_pack",
+            "version": "1.5.7",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/ckeditor5_plugin_pack.git",
+                "reference": "1.5.7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/ckeditor5_plugin_pack-1.5.7.zip",
+                "reference": "1.5.7",
+                "shasum": "88a3a117fc8fca29d47ce29f9934c05ad848d241"
+            },
+            "require": {
+                "drupal/ckeditor5_premium_features": "^1.6.4 || ^1.7",
+                "drupal/core": "^10.3 || ^11.0",
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "drupal/ckeditor5_premium_features_wproofreader": "*"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.5.7",
+                    "datestamp": "1795010023",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "Wojciech Kukowski (salmonek)",
+                    "homepage": "https://www.drupal.org/u/salmonek",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Dawid Olszewski (dolszewski)",
+                    "homepage": "https://www.drupal.org/u/dolszewski",
+                    "role": "Maintainer"
+                }
+            ],
+            "description": "The plugin pack for the CKEditor 5 WYSIWYG editor.",
+            "homepage": "https://www.drupal.org/project/ckeditor5_plugin_pack",
+            "keywords": [
+                "Actively maintained",
+                "Content editing experience"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/ckeditor5_plugin_pack",
+                "issues": "https://www.drupal.org/project/issues/ckeditor5_plugin_pack"
+            },
+            "published-time": "2026-11-18T13:53:22+00:00"
+        },
+        {
+            "name": "drupal/ckeditor5_premium_features",
+            "version": "1.8.8",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/ckeditor5_premium_features.git",
+                "reference": "1.8.8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/ckeditor5_premium_features-1.8.8.zip",
+                "reference": "1.8.8",
+                "shasum": "3e6a15b65540d9c179bf4ba6a0516dc1be6a2dbc"
+            },
+            "require": {
+                "drupal/core": "^10.3 || ^11.0",
+                "ext-dom": "*",
+                "ext-libxml": "*",
+                "php": "^8.0"
+            },
+            "require-dev": {
+                "drupal/ckeditor5-ckeditor5": "*",
+                "drupal/ckeditor5_premium_features_cloud_services": "*",
+                "drupal/ckeditor5_premium_features_mentions": "*"
+            },
+            "suggest": {
+                "aws/aws-sdk-php": "Required for AWS Bedrock provider for the AI Assistant.",
+                "caxy/php-htmldiff": "Required for asynchronous collaboration and notifications.",
+                "firebase/php-jwt": "Required for Real-time collaboration and document converters.",
+                "openai-php/client": "Required for OpenAI an AzureAI providers for the AI Assistant."
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.8.8",
+                    "datestamp": "1796232626",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "Wojciech Kukowski (salmonek)",
+                    "homepage": "https://www.drupal.org/u/salmonek",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Dawid Olszewski (dolszewski)",
+                    "homepage": "https://www.drupal.org/u/dolszewski",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "wwalc",
+                    "homepage": "https://www.drupal.org/user/184556"
+                }
+            ],
+            "description": "The premium features for the CKEditor 5 WYSIWYG editor.",
+            "homepage": "https://www.drupal.org/project/ckeditor5_premium_features",
+            "keywords": [
+                "Actively maintained",
+                "Content editing experience"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/ckeditor5_premium_features",
+                "issues": "https://www.drupal.org/project/issues/ckeditor5_premium_features"
+            },
+            "published-time": "2026-12-02T15:53:40+00:00"
         },
         {
             "name": "drupal/ckeditor_codemirror",
@@ -3127,20 +3270,20 @@
         },
         {
             "name": "drupal/embed",
-            "version": "1.12.0",
+            "version": "1.13.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/embed.git",
-                "reference": "8.x-1.12"
+                "reference": "8.x-1.13"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/embed-8.x-1.12.zip",
-                "reference": "8.x-1.12",
-                "shasum": "f4853bba99a399f1c914eb5bc9075c675caf5e33"
+                "url": "https://ftp.drupal.org/files/projects/embed-8.x-1.13.zip",
+                "reference": "8.x-1.13",
+                "shasum": "294f0dd9c19bf0a3608727b64c42659f3c489e80"
             },
             "require": {
-                "drupal/core": "^11.3 || ^12"
+                "drupal/core": "^10.6 || ^11.3 || ^12"
             },
             "require-dev": {
                 "drupal/ckeditor": "^1.0"
@@ -3148,8 +3291,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.12",
-                    "datestamp": "1795029438",
+                    "version": "8.x-1.13",
+                    "datestamp": "1796281021",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3195,7 +3338,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/embed"
             },
-            "published-time": "2026-11-18T19:16:58+00:00"
+            "published-time": "2026-12-03T06:56:40+00:00"
         },
         {
             "name": "drupal/entity",
@@ -3464,20 +3607,20 @@
         },
         {
             "name": "drupal/entity_embed",
-            "version": "1.8.0",
+            "version": "1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/entity_embed.git",
-                "reference": "8.x-1.8"
+                "reference": "8.x-1.9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/entity_embed-8.x-1.8.zip",
-                "reference": "8.x-1.8",
-                "shasum": "169f842c0282e665d66393073f9bce921d9e0412"
+                "url": "https://ftp.drupal.org/files/projects/entity_embed-8.x-1.9.zip",
+                "reference": "8.x-1.9",
+                "shasum": "118aa028a14bd4e0290c49e56910887fd08050b7"
             },
             "require": {
-                "drupal/core": "^11.3 || ^12",
+                "drupal/core": "^10.6 || ^11.3 || ^12",
                 "drupal/embed": "^1.12"
             },
             "require-dev": {
@@ -3487,8 +3630,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.8",
-                    "datestamp": "1795121212",
+                    "version": "8.x-1.9",
+                    "datestamp": "1796285546",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3542,7 +3685,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/entity_embed"
             },
-            "published-time": "2026-11-19T20:46:31+00:00"
+            "published-time": "2026-12-03T08:12:05+00:00"
         },
         {
             "name": "drupal/entity_reference_revisions",
@@ -3888,26 +4031,26 @@
         },
         {
             "name": "drupal/field_permissions",
-            "version": "1.6.0",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/field_permissions.git",
-                "reference": "8.x-1.6"
+                "reference": "8.x-1.7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/field_permissions-8.x-1.6.zip",
-                "reference": "8.x-1.6",
-                "shasum": "7ae3733593b4ffaee5430a528d2ee8a4256abfe5"
+                "url": "https://ftp.drupal.org/files/projects/field_permissions-8.x-1.7.zip",
+                "reference": "8.x-1.7",
+                "shasum": "62dfcaa3741c769b672809e241b1e854538375b8"
             },
             "require": {
-                "drupal/core": "^9.5 || ^10 || ^11"
+                "drupal/core": "^10.3 || ^11 || ^12"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.6",
-                    "datestamp": "1793215525",
+                    "version": "8.x-1.7",
+                    "datestamp": "1796265751",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3953,7 +4096,7 @@
                 "source": "https://git.drupalcode.org/project/field_permissions",
                 "issues": "https://www.drupal.org/project/issues/field_permissions"
             },
-            "published-time": "2026-10-28T16:02:44+00:00"
+            "published-time": "2026-12-03T02:42:11+00:00"
         },
         {
             "name": "drupal/file_management",
@@ -4234,6 +4377,59 @@
                 "issues": "https://www.drupal.org/project/issues/health_check"
             },
             "published-time": "2026-06-27T09:48:41+00:00"
+        },
+        {
+            "name": "drupal/history",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/history.git",
+                "reference": "1.0.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/history-1.0.0.zip",
+                "reference": "1.0.0",
+                "shasum": "2e8d7034d0f54b9986d74a184397527d9be6623a"
+            },
+            "require": {
+                "drupal/core": ">11.3"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0",
+                    "datestamp": "1769182061",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "andypost",
+                    "homepage": "https://www.drupal.org/user/118908"
+                },
+                {
+                    "name": "bluegeek9",
+                    "homepage": "https://www.drupal.org/user/1286304"
+                },
+                {
+                    "name": "nikolas.tatianenko",
+                    "homepage": "https://www.drupal.org/user/1579942"
+                }
+            ],
+            "description": "Records which content users have viewed and marks it as new or updated.",
+            "homepage": "https://www.drupal.org/project/history",
+            "support": {
+                "source": "https://git.drupalcode.org/project/history"
+            },
+            "published-time": "2026-01-23T15:27:36+00:00"
         },
         {
             "name": "drupal/honeypot",
@@ -5110,20 +5306,20 @@
         },
         {
             "name": "drupal/metatag",
-            "version": "2.2.7",
+            "version": "2.2.8",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/metatag.git",
-                "reference": "2.2.7"
+                "reference": "2.2.8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/metatag-2.2.7.zip",
-                "reference": "2.2.7",
-                "shasum": "c7516fb9e396af39b4f8b1b962873558552e31d6"
+                "url": "https://ftp.drupal.org/files/projects/metatag-2.2.8.zip",
+                "reference": "2.2.8",
+                "shasum": "2af8768009977bcd028917cbe670188ab9c7af5e"
             },
             "require": {
-                "drupal/core": "^10.3 || ^11",
+                "drupal/core": "^10.3 || ^11 || ^12",
                 "drupal/token": "^1.17"
             },
             "conflict": {
@@ -5147,8 +5343,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.2.7",
-                    "datestamp": "1794448328",
+                    "version": "2.2.8",
+                    "datestamp": "1796125836",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -5185,7 +5381,7 @@
                 "issues": "https://www.drupal.org/project/issues/metatag",
                 "docs": "https://www.drupal.org/docs/8/modules/metatag"
             },
-            "published-time": "2026-11-12T01:51:48+00:00"
+            "published-time": "2026-12-01T11:49:14+00:00"
         },
         {
             "name": "drupal/migrate_plus",
@@ -5391,17 +5587,17 @@
         },
         {
             "name": "drupal/mimemail",
-            "version": "2.0.4",
+            "version": "2.0.5",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mimemail.git",
-                "reference": "2.0.4"
+                "reference": "2.0.5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mimemail-2.0.4.zip",
-                "reference": "2.0.4",
-                "shasum": "696723501b27188a8530806c3051d05c1c69e43b"
+                "url": "https://ftp.drupal.org/files/projects/mimemail-2.0.5.zip",
+                "reference": "2.0.5",
+                "shasum": "34fa2ead681317167913c012cc5d688d15ef92b4"
             },
             "require": {
                 "drupal/core": "^10.3 || ^11 || ^12",
@@ -5413,8 +5609,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.4",
-                    "datestamp": "1793813938",
+                    "version": "2.0.5",
+                    "datestamp": "1796335639",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -5445,7 +5641,7 @@
                 "source": "https://git.drupalcode.org/project/mimemail",
                 "issues": "https://www.drupal.org/project/issues/mimemail"
             },
-            "published-time": "2026-11-04T15:48:17+00:00"
+            "published-time": "2026-12-03T22:06:59+00:00"
         },
         {
             "name": "drupal/node_edit_protection",
@@ -6265,33 +6461,32 @@
         },
         {
             "name": "drupal/samlauth",
-            "version": "3.14.0",
+            "version": "3.17.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/samlauth.git",
-                "reference": "8.x-3.14"
+                "reference": "8.x-3.17"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/samlauth-8.x-3.14.zip",
-                "reference": "8.x-3.14",
-                "shasum": "dde0464663e4a576d6d844737139507aed595e5a"
+                "url": "https://ftp.drupal.org/files/projects/samlauth-8.x-3.17.zip",
+                "reference": "8.x-3.17",
+                "shasum": "6855f4f3148051496017c6ebc2c7aa2899b01d65"
             },
             "require": {
-                "drupal/core": "^10.3 || ^11",
+                "drupal/core": "^10.3 || ^11 || ^12",
                 "drupal/externalauth": "^1.3 || ^2.0.7",
                 "onelogin/php-saml": "^3.8.1 || ^4.3.1"
             },
             "require-dev": {
                 "colinodell/psr-testlogger": "^1.2",
-                "drupal/key": "^1.19",
-                "drush/drush": "^10 || ^11 || ^12 || ^13"
+                "drupal/key": "^1.19"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-3.14",
-                    "datestamp": "1781199916",
+                    "version": "8.x-3.17",
+                    "datestamp": "1796227067",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -6333,7 +6528,7 @@
                 "source": "http://cgit.drupalcode.org/samlauth",
                 "issues": "http://drupal.org/project/samlauth"
             },
-            "published-time": "2026-06-11T17:44:55+00:00"
+            "published-time": "2026-12-02T15:48:12+00:00"
         },
         {
             "name": "drupal/search_api",
@@ -6760,30 +6955,30 @@
         },
         {
             "name": "drupal/symfony_mailer_lite",
-            "version": "2.0.4",
+            "version": "2.0.5",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/symfony_mailer_lite.git",
-                "reference": "2.0.4"
+                "reference": "2.0.5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/symfony_mailer_lite-2.0.4.zip",
-                "reference": "2.0.4",
-                "shasum": "933e32f8498bffda95773ecbda130df2c18a2c43"
+                "url": "https://ftp.drupal.org/files/projects/symfony_mailer_lite-2.0.5.zip",
+                "reference": "2.0.5",
+                "shasum": "56cb4992f18d1499239cf3926a78c46224f74094"
             },
             "require": {
-                "drupal/core": "^10.1 || ^11",
+                "drupal/core": "^10.3 || ^11 || ^12",
                 "drupal/mailsystem": "^4.4",
                 "html2text/html2text": "^4.0.1",
-                "symfony/mailer": "^6.4 || ^7.1",
+                "symfony/mailer": "^6.4 || ^7.1 || ^8",
                 "tijsverkoyen/css-to-inline-styles": "^2.2"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.4",
-                    "datestamp": "1762365957",
+                    "version": "2.0.5",
+                    "datestamp": "1796132746",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -6809,7 +7004,7 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/symfony_mailer_lite"
             },
-            "published-time": "2025-11-05T18:05:52+00:00"
+            "published-time": "2026-12-01T13:45:26+00:00"
         },
         {
             "name": "drupal/token",
@@ -7879,16 +8074,16 @@
         },
         {
             "name": "google/apiclient",
-            "version": "v2.20.1",
+            "version": "v2.20.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-api-php-client.git",
-                "reference": "31b577e7012c4e68d5289d63aaf7e6d471ec1ff1"
+                "reference": "f4cf91ee1a07caf553da523bf14318e11e187852"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-api-php-client/zipball/31b577e7012c4e68d5289d63aaf7e6d471ec1ff1",
-                "reference": "31b577e7012c4e68d5289d63aaf7e6d471ec1ff1",
+                "url": "https://api.github.com/repos/googleapis/google-api-php-client/zipball/f4cf91ee1a07caf553da523bf14318e11e187852",
+                "reference": "f4cf91ee1a07caf553da523bf14318e11e187852",
                 "shasum": ""
             },
             "require": {
@@ -7901,17 +8096,17 @@
                 "php": "^8.1"
             },
             "require-dev": {
-                "cache/filesystem-adapter": "^1.1",
                 "composer/composer": "^2.9",
                 "phpcompatibility/php-compatibility": "^9.2",
                 "phpspec/prophecy-phpunit": "^2.1",
                 "phpunit/phpunit": "^9.6",
                 "squizlabs/php_codesniffer": "^3.8",
+                "symfony/cache": "^6.4||^7.0||^8.0",
                 "symfony/css-selector": "^5.4",
                 "symfony/dom-crawler": "^5.4"
             },
             "suggest": {
-                "cache/filesystem-adapter": "For caching certs and tokens (using Google\\Client::setCache)"
+                "symfony/cache": "For caching certs and tokens (using Google\\Client::setCache)"
             },
             "type": "library",
             "extra": {
@@ -7944,10 +8139,10 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/google-api-php-client/issues",
-                "source": "https://github.com/googleapis/google-api-php-client/tree/v2.20.1"
+                "source": "https://github.com/googleapis/google-api-php-client/tree/v2.20.2"
             },
-            "time": "2026-09-25T18:54:19+00:00",
-            "published-time": "2026-09-25T18:54:32+00:00"
+            "time": "2026-12-03T16:40:38+00:00",
+            "published-time": "2026-12-03T16:40:56+00:00"
         },
         {
             "name": "google/apiclient-services",
@@ -7996,16 +8191,16 @@
         },
         {
             "name": "google/auth",
-            "version": "v1.55.3",
+            "version": "v1.55.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-auth-library-php.git",
-                "reference": "81d6d2bd311ba5fb579e52f6c8aa2d660379de75"
+                "reference": "1e4e3c7dce5b907d3104731dc77f9f8392a91884"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-auth-library-php/zipball/81d6d2bd311ba5fb579e52f6c8aa2d660379de75",
-                "reference": "81d6d2bd311ba5fb579e52f6c8aa2d660379de75",
+                "url": "https://api.github.com/repos/googleapis/google-auth-library-php/zipball/1e4e3c7dce5b907d3104731dc77f9f8392a91884",
+                "reference": "1e4e3c7dce5b907d3104731dc77f9f8392a91884",
                 "shasum": ""
             },
             "require": {
@@ -8060,10 +8255,10 @@
             "support": {
                 "docs": "https://cloud.google.com/php/docs/reference/auth/latest",
                 "issues": "https://github.com/googleapis/google-auth-library-php/issues",
-                "source": "https://github.com/googleapis/google-auth-library-php/tree/v1.55.3"
+                "source": "https://github.com/googleapis/google-auth-library-php/tree/v1.55.4"
             },
-            "time": "2026-10-28T23:00:54+00:00",
-            "published-time": "2026-10-29T13:53:15+00:00"
+            "time": "2026-12-03T00:17:29+00:00",
+            "published-time": "2026-12-03T16:36:49+00:00"
         },
         {
             "name": "google/common-protos",
@@ -8127,16 +8322,16 @@
         },
         {
             "name": "google/gax",
-            "version": "v1.52.0",
+            "version": "v1.52.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/gax-php.git",
-                "reference": "3d794528520c360cda2a8de74a1dbfbd3ae63e1e"
+                "reference": "b8aae856a21c0cac00329a4efe1db42127733dce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/gax-php/zipball/3d794528520c360cda2a8de74a1dbfbd3ae63e1e",
-                "reference": "3d794528520c360cda2a8de74a1dbfbd3ae63e1e",
+                "url": "https://api.github.com/repos/googleapis/gax-php/zipball/b8aae856a21c0cac00329a4efe1db42127733dce",
+                "reference": "b8aae856a21c0cac00329a4efe1db42127733dce",
                 "shasum": ""
             },
             "require": {
@@ -8184,10 +8379,10 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/gax-php/issues",
-                "source": "https://github.com/googleapis/gax-php/tree/v1.52.0"
+                "source": "https://github.com/googleapis/gax-php/tree/v1.52.1"
             },
-            "time": "2026-11-17T00:25:19+00:00",
-            "published-time": "2026-11-17T19:15:57+00:00"
+            "time": "2026-12-03T00:17:29+00:00",
+            "published-time": "2026-12-03T16:37:45+00:00"
         },
         {
             "name": "google/grpc-gcp",
@@ -8482,16 +8677,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.0",
+            "version": "7.17.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654"
+                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/f61ba5ea0a55032a55ddbb72cab7d307c1043654",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
+                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
                 "shasum": ""
             },
             "require": {
@@ -8590,7 +8785,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.2"
             },
             "funding": [
                 {
@@ -8606,8 +8801,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T16:49:11+00:00",
-            "published-time": "2026-11-22T16:50:19+00:00"
+            "time": "2026-12-01T23:28:22+00:00",
+            "published-time": "2026-12-01T23:29:35+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -9479,16 +9674,16 @@
         },
         {
             "name": "league/csv",
-            "version": "9.30.0",
+            "version": "9.30.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/csv.git",
-                "reference": "710d3c7db4a50691951b0465a10c552e08a56c07"
+                "reference": "1f06e189bb56e5b5ab86b52b5d484ade97b64797"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/csv/zipball/710d3c7db4a50691951b0465a10c552e08a56c07",
-                "reference": "710d3c7db4a50691951b0465a10c552e08a56c07",
+                "url": "https://api.github.com/repos/thephpleague/csv/zipball/1f06e189bb56e5b5ab86b52b5d484ade97b64797",
+                "reference": "1f06e189bb56e5b5ab86b52b5d484ade97b64797",
                 "shasum": ""
             },
             "require": {
@@ -9570,8 +9765,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T06:50:41+00:00",
-            "published-time": "2026-11-26T06:54:18+00:00"
+            "time": "2026-11-30T21:07:12+00:00",
+            "published-time": "2026-11-30T21:10:34+00:00"
         },
         {
             "name": "league/oauth2-client",
@@ -9926,16 +10121,16 @@
         },
         {
             "name": "mglaman/phpstan-drupal",
-            "version": "2.4.0",
+            "version": "2.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mglaman/phpstan-drupal.git",
-                "reference": "174a0d78a70e79f4a139e78d9b904b56f535cc65"
+                "reference": "e4860c20749ff75fcc8571d1167416184c15f9d5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mglaman/phpstan-drupal/zipball/174a0d78a70e79f4a139e78d9b904b56f535cc65",
-                "reference": "174a0d78a70e79f4a139e78d9b904b56f535cc65",
+                "url": "https://api.github.com/repos/mglaman/phpstan-drupal/zipball/e4860c20749ff75fcc8571d1167416184c15f9d5",
+                "reference": "e4860c20749ff75fcc8571d1167416184c15f9d5",
                 "shasum": ""
             },
             "require": {
@@ -10008,7 +10203,7 @@
             "description": "Drupal extension and rules for PHPStan",
             "support": {
                 "issues": "https://github.com/mglaman/phpstan-drupal/issues",
-                "source": "https://github.com/mglaman/phpstan-drupal/tree/2.4.0"
+                "source": "https://github.com/mglaman/phpstan-drupal/tree/2.5.0"
             },
             "funding": [
                 {
@@ -10024,8 +10219,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-09T21:03:37+00:00",
-            "published-time": "2026-11-09T21:10:58+00:00"
+            "time": "2026-11-30T22:48:42+00:00",
+            "published-time": "2026-11-30T22:53:53+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -11032,11 +11227,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.3.7",
+            "version": "2.4.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
-                "reference": "90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
                 "shasum": ""
             },
             "require": {
@@ -11092,26 +11287,26 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00",
-            "published-time": "2026-11-19T10:31:27+00:00"
+            "time": "2026-12-04T09:27:29+00:00",
+            "published-time": "2026-12-04T09:28:08+00:00"
         },
         {
             "name": "phpstan/phpstan-deprecation-rules",
-            "version": "2.0.6",
+            "version": "2.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-deprecation-rules.git",
-                "reference": "bcb050f0a5c923798ff408926ec5f9b9b59faafc"
+                "reference": "b0e238c8d05d309ef15064d83ee10426a33857a4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-deprecation-rules/zipball/bcb050f0a5c923798ff408926ec5f9b9b59faafc",
-                "reference": "bcb050f0a5c923798ff408926ec5f9b9b59faafc",
+                "url": "https://api.github.com/repos/phpstan/phpstan-deprecation-rules/zipball/b0e238c8d05d309ef15064d83ee10426a33857a4",
+                "reference": "b0e238c8d05d309ef15064d83ee10426a33857a4",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.4 || ^8.0",
-                "phpstan/phpstan": "^2.3.6"
+                "phpstan/phpstan": "^2.3.8"
             },
             "require-dev": {
                 "php-parallel-lint/php-parallel-lint": "^1.2",
@@ -11142,10 +11337,10 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-deprecation-rules/issues",
-                "source": "https://github.com/phpstan/phpstan-deprecation-rules/tree/2.0.6"
+                "source": "https://github.com/phpstan/phpstan-deprecation-rules/tree/2.0.7"
             },
-            "time": "2026-11-23T08:55:59+00:00",
-            "published-time": "2026-11-23T08:56:36+00:00"
+            "time": "2026-12-03T16:53:51+00:00",
+            "published-time": "2026-12-03T16:59:31+00:00"
         },
         {
             "name": "politsin/jquery-ui-touch-punch",
