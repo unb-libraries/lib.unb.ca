@@ -11,18 +11,15 @@ editor: ckeditor5
 settings:
   toolbar:
     items:
-      - undo
-      - redo
+      - sourceEditing
+      - '|'
       - heading
       - removeFormat
       - footnotes
       - bold
       - italic
+      - fontColor
       - blockQuote
-      - horizontalLine
-      - '|'
-      - alignment
-      - '|'
       - link
       - '|'
       - insertTable
@@ -30,14 +27,15 @@ settings:
       - numberedList
       - outdent
       - indent
+      - alignment
       - '|'
       - drupalInsertFile
       - drupalMedia
       - specialCharacters
       - icon
       - '|'
-      - fullscreen
-      - sourceEditing
+      - wproofreader
+      - findAndReplace
       - '|'
       - wcSearch
       - eresources
@@ -45,7 +43,6 @@ settings:
   plugins:
     ckeditor5_alignment:
       enabled_alignments:
-        - center
         - justify
         - left
         - right
@@ -71,6 +68,16 @@ settings:
         startIndex: true
         styles: true
       multiBlock: true
+    ckeditor5_plugin_pack_find_and_replace__find_and_replace:
+      ui_type: dialog
+    ckeditor5_plugin_pack_font__font_color:
+      colors: {  }
+      use_default_colors: true
+      use_colorpicker: true
+      font_color_columns: 5
+      font_color_document_colors: 10
+      bg_color_columns: 5
+      bg_color_document_colors: 10
     ckeditor5_sourceEditing:
       allowed_tags:
         - '<cite>'
@@ -113,7 +120,7 @@ settings:
         - '<tbody class>'
         - '<thead class>'
     ckeditor_codemirror_source_editing:
-      enable: false
+      enable: true
       mode: htmlmixed
       options:
         autoCloseBrackets: true
