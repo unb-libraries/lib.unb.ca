@@ -1,0 +1,52 @@
+/**
+ * @file
+ * UNB Libraries Admin overrides for the Seven theme.
+ */
+
+// Same widescreen breakpoint node.module.css uses for the two-column layout.
+@media screen and (min-width: 768px), (orientation: landscape) and (min-device-height: 768px) {
+  .layout-node-form {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75%;
+
+    // The .clearfix ::after would otherwise become an extra flex item.
+    &::after {
+      content: none;
+    }
+
+    .layout-region-node-main,
+    .layout-region-node-footer {
+      padding-right: 0;
+    }
+
+    .layout-region-node-main {
+        width: 100%;
+    }
+
+    .layout-region-node-secondary {
+      width: 49%;
+
+      .entity-meta,
+      .entity-meta__header {
+        border-color: #888;
+      }
+      details:last-child {
+        border-bottom-color: #888;
+      }
+    }
+
+    .layout-region-node-footer {
+        margin-top: 0.95rem;
+        width: 49%;
+
+        .layout-region-node-footer__content {
+            background: #f6fff7;
+            border: 1px solid #2da811;
+            border-radius: 3px;
+            padding: 0 1.25rem;
+        }
+    }
+  }
+}
