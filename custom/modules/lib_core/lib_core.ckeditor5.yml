@@ -27,3 +27,17 @@ lib_core_footnotes_html_support:
     conditions:
       plugins:
         - footnotes_footnotes
+
+lib_core_archivera:
+  ckeditor5:
+    plugins:
+      - lib_core.Archivera
+  drupal:
+    label: Archivera search
+    library: lib_core/ckeditor5
+    admin_library: lib_core/ckeditor5.admin
+    toolbar_items:
+      archivera:
+        label: Archivera
+    elements:
+      - <div class="archivera">

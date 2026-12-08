@@ -23,6 +23,9 @@ use Drupal\lib_core\Entity\User;
  */
 function lib_core_theme($existing, $type, $theme, $path) {
   return [
+    'ckeditor-archivera' => [
+      'variables' => [],
+    ],
     'help_info' => [
       'variables' => ['info' => NULL],
     ],

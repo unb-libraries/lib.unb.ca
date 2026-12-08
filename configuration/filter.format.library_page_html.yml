@@ -21,6 +21,7 @@ dependencies:
     - entity_embed
     - footnotes
     - guides
+    - lib_core
     - linkit
     - media
     - video_embed_wysiwyg
@@ -89,6 +90,12 @@ filters:
     provider: guides
     status: true
     weight: -42
+    settings: {  }
+  filter_lib_core_archivera:
+    id: filter_lib_core_archivera
+    provider: lib_core
+    status: true
+    weight: 0
     settings: {  }
   filter_html:
     id: filter_html
