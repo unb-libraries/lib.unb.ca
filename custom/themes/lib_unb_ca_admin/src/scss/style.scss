@@ -72,4 +72,23 @@
   &[style*="height"] > .ck-source-editing-area {
     max-height: none;
   }
+
+  // CKEditor CodeMirror's CSS fixes its height at 300px. Once the content
+  // field has been resized, stretch CodeMirror container to fill the source
+  // editing area instead.
+  &[style*="height"] > .ck-source-editing-area {
+    display: flex;
+    flex-direction: column;
+
+    > .CodeMirror {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+    }
+  }
+
+  .ck-source-editing-area {
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+  }
 }
