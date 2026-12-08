@@ -38,15 +38,38 @@
     }
 
     .layout-region-node-footer {
-        margin-top: 0.95rem;
-        width: 49%;
+      margin-top: 0.95rem;
+      width: 49%;
 
-        .layout-region-node-footer__content {
-            background: #f6fff7;
-            border: 1px solid #2da811;
-            border-radius: 3px;
-            padding: 0 1.25rem;
-        }
+      .layout-region-node-footer__content {
+          background: #f6fff7;
+          border: 1px solid #2da811;
+          border-radius: 3px;
+          padding: 0 1.25rem;
+      }
     }
+  }
+}
+
+// Restore CKEditor 4 feature for editors to drag content field taller/shorter.
+// Handle is applied to .ck-editor__main because core clears the content
+// field's inline styles on focus, which would undo an earlier resize.
+.ck-editor__main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  resize: vertical;
+
+  > .ck-editor__editable,
+  > .ck-source-editing-area {
+    flex: 1 1 auto;
+    overflow: auto;
+  }
+
+  // Once dragged, the wrapper has an inline height: drop core's viewport cap
+  // so the editing area can fill whatever height the editor chose.
+  &[style*="height"] > .ck-editor__editable,
+  &[style*="height"] > .ck-source-editing-area {
+    max-height: none;
   }
 }
