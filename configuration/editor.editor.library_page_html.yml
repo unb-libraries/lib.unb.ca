@@ -40,7 +40,6 @@ settings:
       - wcSearch
       - eresources
       - sciFree
-      - archivera
   plugins:
     ckeditor5_alignment:
       enabled_alignments:
