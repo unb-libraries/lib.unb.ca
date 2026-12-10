@@ -34,6 +34,14 @@ lib_core.woldcat_search_helper:
     _permission: 'access content'
   options:
     no_cache: 'TRUE'
+lib_core.archivera_search_helper:
+  path: '/archivera-search-helper'
+  defaults:
+    _controller: '\Drupal\lib_core\Controller\ArchiveraSearchController::archiveraSearchHelper'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'
 lib_core.archives_eloquent_redirect:
   path: '/archives/gateway-updated'
   defaults:

@@ -1,0 +1,8 @@
+/**
+ * @file
+ * Toolbar button styles for the lib_core CKEditor 5 plugins (text format admin).
+ */
+
+.ckeditor5-toolbar-button-archivera {
+  background-image: url(../icons/archivera.svg);
+}
