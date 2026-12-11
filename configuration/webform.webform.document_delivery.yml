@@ -18,14 +18,6 @@ elements: |-
   docdel_introduction:
     '#type': webform_markup
     '#markup': |-
-      <div class="alert alert-success">
-      <h2 class="h4">Document Delivery Has Transitioned to Tipasa</h2>
-
-      <p>On Apr. 29, 2026, UNB Libraries switched to a new software platform for handling Document Delivery requests. Request Item links within the UNB WorldCat catalogue will appear as usual but the forms used to fill out the requests have changed to the new system.</p>
-
-      <p>Submitted requests are now fully integrated with your <a href="https://unb.account.worldcat.org/account/requests">UNB WorldCat account</a> and can be viewed in the <b>Requests</b> tab.</p>
-      </div>
-
       <p>Document Delivery services are generally free to all UNB/STU patrons. If there are charges, we will contact you before proceeding with your request. Please review <a href="/services/docdel/policies-and-fees" target="_blank">Document Delivery Policies and Fees</a> prior to submitting requests.</p>
   docdel_please_note:
     '#type': processed_text
@@ -36,6 +28,7 @@ elements: |-
           <ul>
             <li>Document Delivery services are in support of research purposes only.</li>
             <li>Verify that the <strong>pickup location</strong> is correct and change it to the correct location if necessary.</li>
+            <li>Submitted requests are fully integrated into your <a href="https://unb.account.worldcat.org/account/requests" target="_blank">UNB WorldCat account</a> and can be viewed in the <b>Requests</b> tab.</li>
             <li>Once submitted, your request will generate a request number. If you DO NOT receive this number, please <a href="/requests/docdel/policy-fees.php#queries" target="_blank">contact staff</a> at the Document Delivery Unit of your home library.</li>
           </ul>
         </dd>
