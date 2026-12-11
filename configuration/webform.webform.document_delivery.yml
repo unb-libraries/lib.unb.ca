@@ -28,7 +28,7 @@ elements: |-
           <ul>
             <li>Document Delivery services are in support of research purposes only.</li>
             <li>Verify that the <strong>pickup location</strong> is correct and change it to the correct location if necessary.</li>
-            <li>Submitted requests are fully integrated into your <a href="https://unb.account.worldcat.org/account/requests" target="_blank">UNB WorldCat account</a> and can be viewed in the <b>Requests</b> tab.</li>
+            <li>Submitted requests are fully integrated into your <a href="https://unb.account.worldcat.org/account/requests" target="_blank">UNB WorldCat account</a> and can be viewed in the <strong>>Requests</strong> tab.</li>
             <li>Once submitted, your request will generate a request number. If you DO NOT receive this number, please <a href="/requests/docdel/policy-fees.php#queries" target="_blank">contact staff</a> at the Document Delivery Unit of your home library.</li>
           </ul>
         </dd>
