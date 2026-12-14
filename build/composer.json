@@ -385,6 +385,7 @@
     "drupal/seven": "^2",
     "drupal/simple_sitemap": "^4",
     "drupal/symfony_mailer_lite": "^2",
+    "drupal/text_with_summary": "^1",
     "drupal/token": "^1",
     "drupal/tvi": "^2",
     "drupal/twig_tweak": "^3",

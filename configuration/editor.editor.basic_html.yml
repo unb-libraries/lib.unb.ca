@@ -46,13 +46,13 @@ settings:
       multiBlock: true
     ckeditor5_sourceEditing:
       allowed_tags:
-        - '<cite>'
-        - '<dl>'
-        - '<dt>'
-        - '<dd>'
-        - '<div class>'
         - '<a hreflang>'
         - '<blockquote cite>'
+        - '<cite>'
+        - '<dd>'
+        - '<div class>'
+        - '<dl>'
+        - '<dt>'
         - '<h1 id class>'
         - '<h2 id class>'
         - '<h3 id class>'

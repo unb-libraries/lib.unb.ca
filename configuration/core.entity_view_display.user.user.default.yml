@@ -38,6 +38,7 @@ content:
     weight: 1
     region: content
 hidden:
+  created: true
   field_department_memberships: true
   field_display_on_connect_page: true
   field_display_on_staff_directory: true
