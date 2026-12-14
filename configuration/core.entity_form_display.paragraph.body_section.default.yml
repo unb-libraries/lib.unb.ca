@@ -7,7 +7,7 @@ dependencies:
     - paragraphs.paragraphs_type.body_section
   module:
     - allowed_formats
-    - text
+    - text_with_summary
 id: paragraph.body_section.default
 targetEntityType: paragraph
 bundle: body_section
