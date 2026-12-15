@@ -1,0 +1,21 @@
+--- a/src/WebformSubmissionStorage.php
++++ b/src/WebformSubmissionStorage.php
+@@ -1050,6 +1050,18 @@
+   /**
+    * {@inheritdoc}
+    */
++  public function resetCache(?array $ids = NULL) {
++    // Submissions are never assigned an ID when saving of results is disabled,
++    // but EntityStorageBase::doPostSave() still resets the cache by ID.
++    if (isset($ids)) {
++      $ids = array_filter($ids, static fn ($id) => $id !== NULL);
++    }
++    parent::resetCache($ids);
++  }
++
++  /**
++   * {@inheritdoc}
++   */
+   protected function doPostSave(EntityInterface $entity, $update) {
+     /** @var \Drupal\webform\WebformSubmissionInterface $entity */
+     parent::doPostSave($entity, $update);

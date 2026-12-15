@@ -83,6 +83,9 @@
       },
       "drupal/migrate_plus": {
         "Remove parser->current() strict return type to avoid error during migration": "https://raw.githubusercontent.com/unb-libraries/lib.unb.ca/dev/build/patches/migrate_plus-dataparser-current-no-return-type.patch"
+      },
+      "drupal/webform": {
+        "Fix fatal error on submit when saving of results is disabled (core 11.5)": "https://raw.githubusercontent.com/unb-libraries/lib.unb.ca/dev/build/patches/webform-results-disabled-null-id.patch"
       }
     }
   },
