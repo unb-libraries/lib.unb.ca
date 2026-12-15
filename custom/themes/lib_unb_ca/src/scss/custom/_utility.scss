@@ -58,3 +58,10 @@ figcaption .font-size-smaller {
 .lh-sm { line-height: 1.25 !important; }
 .lh-base { line-height: 1.5 !important; }
 .lh-lg { line-height: 2 !important; }
+
+.first-col-50pct {
+  table tr td:first-child,
+  table tr th:first-child {
+    width: 50%;
+  }
+}
