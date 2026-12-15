@@ -12,6 +12,7 @@ settings:
   toolbar:
     items:
       - sourceEditing
+      - findAndReplace
       - '|'
       - heading
       - removeFormat
@@ -34,8 +35,6 @@ settings:
       - specialCharacters
       - icon
       - '|'
-      - wproofreader
-      - findAndReplace
       - '|'
       - wcSearch
       - eresources
