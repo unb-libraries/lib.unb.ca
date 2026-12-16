@@ -15826,12 +15826,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/unb-libraries/calendar_hours.git",
-                "reference": "348f3840cf80be6fa0d30311827c88234d71498d"
+                "reference": "8cb3ae18679a88f63026f6f71f4c86bbca21c7c1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/unb-libraries/calendar_hours/zipball/348f3840cf80be6fa0d30311827c88234d71498d",
-                "reference": "348f3840cf80be6fa0d30311827c88234d71498d",
+                "url": "https://api.github.com/repos/unb-libraries/calendar_hours/zipball/8cb3ae18679a88f63026f6f71f4c86bbca21c7c1",
+                "reference": "8cb3ae18679a88f63026f6f71f4c86bbca21c7c1",
                 "shasum": ""
             },
             "type": "drupal-module",
@@ -15850,8 +15850,8 @@
                 "issues": "https://github.com/unb-libraries/calendar_hours/issues",
                 "source": "https://github.com/unb-libraries/calendar_hours/tree/11.x-1.x"
             },
-            "time": "2026-11-03T18:12:54+00:00",
-            "published-time": "2026-11-03T18:13:03+00:00"
+            "time": "2026-12-16T17:01:05+00:00",
+            "published-time": "2026-12-16T17:01:14+00:00"
         },
         {
             "name": "unb-libraries/composer-drupal-scaffold",
