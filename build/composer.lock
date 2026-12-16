@@ -15795,12 +15795,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/unb-libraries/alert-scheduler.git",
-                "reference": "4807c928fb5597af5faf5cf75426c5cb64eed043"
+                "reference": "3ef7da8123699f6b2c0cafb2d97c099fdace20b4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/unb-libraries/alert-scheduler/zipball/4807c928fb5597af5faf5cf75426c5cb64eed043",
-                "reference": "4807c928fb5597af5faf5cf75426c5cb64eed043",
+                "url": "https://api.github.com/repos/unb-libraries/alert-scheduler/zipball/3ef7da8123699f6b2c0cafb2d97c099fdace20b4",
+                "reference": "3ef7da8123699f6b2c0cafb2d97c099fdace20b4",
                 "shasum": ""
             },
             "type": "drupal-module",
@@ -15817,8 +15817,8 @@
                 "issues": "https://github.com/unb-libraries/alert-scheduler/issues",
                 "source": "https://github.com/unb-libraries/alert-scheduler"
             },
-            "time": "2026-11-03T18:12:32+00:00",
-            "published-time": "2026-11-03T18:12:42+00:00"
+            "time": "2026-12-16T16:48:08+00:00",
+            "published-time": "2026-12-16T16:48:15+00:00"
         },
         {
             "name": "unb-libraries/calendar_hours",
