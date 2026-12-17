@@ -950,8 +950,6 @@ function lib_core_page_top(array &$page_top) {
  */
 function lib_core_library_info_alter(array &$libraries, string $extension): void {
   $missing_dll_dependency = [
-    'ckeditor5_plugin_pack' => ['drupal_powered_by'],
-    'ckeditor5_premium_features' => ['error-notifications'],
     'editor_file' => ['drupal.ckeditor5.drupalfile'],
     'linkit' => ['ckeditor5'],
   ];
