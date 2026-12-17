@@ -61,3 +61,34 @@ function lib_unb_ca_preprocess_views_view_table(&$variables) {
   $variables['hover'] = theme_get_setting('bootstrap_barrio_table_hover');
   $variables['thead_class'] = theme_get_setting('bootstrap_barrio_table_head');
 }
+
+/**
+ * Implements hook_preprocess_paragraph__BUNDLE() for fullwidth_body_section.
+ *
+ * Applies the editor-selected background color and a contrast class.
+ */
+function lib_unb_ca_preprocess_paragraph__fullwidth_body_section(&$variables) {
+  /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+  $paragraph = $variables['paragraph'];
+  if (!$paragraph->hasField('field_background_color') || $paragraph->get('field_background_color')->isEmpty()) {
+    return;
+  }
+
+  // Only accept #RRGGBB, since the value is output in a style attribute.
+  $hex = $paragraph->get('field_background_color')->color;
+  if (!is_string($hex) || !preg_match('/^#[0-9a-f]{6}$/i', $hex)) {
+    return;
+  }
+
+  $variables['attributes']['style'][] = 'background-color: ' . $hex . ';';
+  $variables['attributes']['class'][] = 'has-bg-color';
+
+  // Choose light or dark text based on WCAG relative luminance.
+  [$r, $g, $b] = sscanf($hex, '#%02x%02x%02x');
+  $linear = function ($channel) {
+    $channel /= 255;
+    return $channel <= 0.03928 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4;
+  };
+  $luminance = 0.2126 * $linear($r) + 0.7152 * $linear($g) + 0.0722 * $linear($b);
+  $variables['attributes']['class'][] = $luminance < 0.179 ? 'bg-color--dark' : 'bg-color--light';
+}
