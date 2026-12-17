@@ -5,6 +5,9 @@ tooltip:
       css/ior.css: { }
   js:
     js/tooltip.behaviors.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
 
 invite:
   version: 1.x
@@ -13,3 +16,6 @@ invite:
       css/invite.css: { }
   js:
     js/invite.behaviors.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery

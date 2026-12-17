@@ -37,6 +37,9 @@ guides-admin:
   css:
     theme:
       css/guides-admin.css: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
 
 eresources:
   version: VERSION
@@ -60,6 +63,7 @@ ckeditor5:
       css/ckeditor5-guides.css: {}
   dependencies:
     - core/ckeditor5
+    - core/drupal
     - editor/drupal.editor.dialog
 
 ckeditor5.admin:
