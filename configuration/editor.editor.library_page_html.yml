@@ -89,7 +89,7 @@ settings:
         - '<dd id class>'
         - '<div aria-labelledby aria-modal data-ch-id data-ch-days data-ch-date data-ch-format-time data-ch-format-date data-parent role tabindex id lang class>'
         - '<dl id class>'
-        - '<drupal-entity data-entity-type data-embed-button class>'
+        - '<drupal-entity data-entity-type data-embed-button class alt title data-align data-caption data-entity-embed-display data-entity-embed-display-settings data-view-mode data-entity-uuid data-langcode>'
         - '<drupal-media title class>'
         - '<dt id class>'
         - '<em class>'
