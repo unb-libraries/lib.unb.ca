@@ -72,6 +72,7 @@ class CourseLink extends ContentEntityBase implements ContentEntityInterface, Us
       ->setLabel(t('Prefix'))
       ->setDescription(t('E.g. ENGL (ONLY a single value is permitted)'))
       ->addConstraint('SingleValue')
+      ->addConstraint('UniqueDefaultPrefix')
       ->setSettings(
         [
           'max_length' => 255,

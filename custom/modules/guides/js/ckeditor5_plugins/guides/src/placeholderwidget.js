@@ -22,12 +22,13 @@ import { atomicUpcast } from './utils';
  *   - imgSrc: placeholder image path.
  *   - toolbarItem: toolbar item name.
  *   - label: button/widget label.
+ *   - icon: toolbar button SVG icon markup.
  *
  * @return {typeof Plugin}
  *   The plugin class.
  */
 export default function createPlaceholderWidget(options) {
-  const { pluginName, modelName, cssClass, imgSrc, toolbarItem, label } =
+  const { pluginName, modelName, cssClass, imgSrc, toolbarItem, label, icon } =
     options;
 
   const buildView = (writer) => {
@@ -81,7 +82,7 @@ export default function createPlaceholderWidget(options) {
 
       editor.ui.componentFactory.add(toolbarItem, (locale) => {
         const button = new ButtonView(locale);
-        button.set({ label, withText: true, tooltip: true });
+        button.set({ label, icon, tooltip: true });
         this.listenTo(button, 'execute', () => {
           editor.model.change((writer) => {
             editor.model.insertObject(writer.createElement(modelName), null, null, {

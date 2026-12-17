@@ -64,3 +64,20 @@ lms-widget:
   css:
     theme:
       css/lms-widget.css: {}
+
+ckeditor5:
+  # No version: lets the cache-busting query string change on cache clear,
+  # since the build is not aggregated (preprocess: false).
+  js:
+    js/build/lib_core.js: { preprocess: false, minified: true }
+  css:
+    theme:
+      css/ckeditor5-lib-core.css: {}
+  dependencies:
+    - core/ckeditor5
+
+ckeditor5.admin:
+  version: VERSION
+  css:
+    theme:
+      css/ckeditor5-lib-core.admin.css: {}

@@ -131,7 +131,7 @@ function _unb_libraries_askus_get_src() {
   $queue = 'askus';
   $title = 'Ask+Us';
   $theme = 'gota';
-  $custom_css_file = 'https://lib.unb.ca/core/css-2015/libraryh3lp.unb.lib.css';
+  $custom_css_file = 'https://lib.unb.ca/modules/custom/unb_libraries_askus/css/libraryh3lp.unb.lib.css';
   $askus_src = 'https://ca.libraryh3lp.com/chat/' . $queue .
     '@chat.ca.libraryh3lp.com?title=' . $title .
     '&amp;theme=' . $theme .

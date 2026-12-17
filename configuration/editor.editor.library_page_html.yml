@@ -12,6 +12,7 @@ settings:
   toolbar:
     items:
       - sourceEditing
+      - findAndReplace
       - '|'
       - heading
       - removeFormat
@@ -34,12 +35,11 @@ settings:
       - specialCharacters
       - icon
       - '|'
-      - wproofreader
-      - findAndReplace
       - '|'
       - wcSearch
       - eresources
       - sciFree
+      - archivera
   plugins:
     ckeditor5_alignment:
       enabled_alignments:
@@ -80,45 +80,45 @@ settings:
       bg_color_document_colors: 10
     ckeditor5_sourceEditing:
       allowed_tags:
+        - '<a target title aria-controls aria-expanded aria-selected hreflang data-toggle role name>'
+        - '<address class>'
+        - '<blockquote cite class>'
+        - '<button aria-controls aria-expanded aria-haspopup aria-label data-dismiss data-reference data-target data-toggle type id class>'
+        - '<caption class>'
         - '<cite>'
+        - '<dd id class>'
+        - '<div aria-labelledby aria-modal data-ch-id data-ch-days data-ch-date data-ch-format-time data-ch-format-date data-parent role tabindex id lang class>'
+        - '<dl id class>'
+        - '<drupal-entity data-entity-type data-embed-button class>'
+        - '<drupal-media title class>'
+        - '<dt id class>'
+        - '<em class>'
         - '<eresources>'
         - '<figcaption>'
-        - '<address class>'
-        - '<q class lang>'
-        - '<button aria-controls aria-expanded aria-haspopup aria-label data-dismiss data-reference data-target data-toggle type id class>'
-        - '<div aria-labelledby aria-modal data-ch-id data-ch-days data-ch-date data-ch-format-time data-ch-format-date data-parent role tabindex id lang class>'
-        - '<dd id class>'
-        - '<dl id class>'
-        - '<dt id class>'
-        - '<img src alt width height data-entity-type data-entity-uuid data-align data-caption class>'
-        - '<small class>'
-        - '<iframe allow allowfullscreen frameborder height width src title class>'
-        - '<fn value>'
         - '<figure class>'
-        - '<a target title aria-controls aria-expanded aria-selected hreflang data-toggle role name>'
-        - '<blockquote cite class>'
+        - '<fn value>'
         - '<h2 id class>'
         - '<h3 id class>'
         - '<h4 id class>'
         - '<h5 id class>'
         - '<h6 id class>'
+        - '<hr class>'
+        - '<iframe allow allowfullscreen frameborder height width src title class>'
+        - '<img src alt width height data-entity-type data-entity-uuid data-align data-caption class>'
         - '<li id>'
         - '<ol id class>'
         - '<p id class>'
+        - '<q class lang>'
+        - '<small class>'
         - '<span id aria-hidden data-ch-id data-ch-days data-ch-date data-ch-format-time data-ch-format-date data-color lang>'
+        - '<strong class>'
         - '<table id class>'
+        - '<tbody class>'
         - '<td data-ch-id data-ch-days data-ch-date data-ch-format-time data-ch-format-date id class>'
         - '<th id scope class>'
+        - '<thead class>'
         - '<tr data-ch-id data-ch-days data-ch-date data-ch-format-time data-ch-format-date id class>'
         - '<ul id role>'
-        - '<drupal-media title class>'
-        - '<drupal-entity data-entity-type data-embed-button class>'
-        - '<caption class>'
-        - '<em class>'
-        - '<hr class>'
-        - '<strong class>'
-        - '<tbody class>'
-        - '<thead class>'
     ckeditor_codemirror_source_editing:
       enable: true
       mode: htmlmixed

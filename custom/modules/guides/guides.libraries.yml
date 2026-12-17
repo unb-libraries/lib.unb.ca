@@ -51,7 +51,8 @@ eresources:
     - core/once
 
 ckeditor5:
-  version: VERSION
+  # No version: lets the cache-busting query string change on cache clear,
+  # since guides.js is not aggregated (preprocess: false).
   js:
     js/build/guides.js: { preprocess: false, minified: true }
   css:
@@ -66,3 +67,14 @@ ckeditor5.admin:
   css:
     theme:
       css/ckeditor5-guides.admin.css: {}
+
+course-prefixes:
+  version: VERSION
+  css:
+    theme:
+      css/course-prefixes.css: {}
+  js:
+    js/course-prefixes.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

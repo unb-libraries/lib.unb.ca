@@ -68,3 +68,14 @@ guides.profile.stats:
   base_route: entity.profile.canonical
   weight: 2
 
+guides.course_prefixes_tab:
+  route_name: guides.course_prefixes
+  base_route: guides.course_prefixes
+  title: 'Course Prefixes'
+  weight: 0
+
+guides.course_links_tab:
+  route_name: guides.course_prefixes.course_links
+  base_route: guides.course_prefixes
+  title: 'Course Linking'
+  weight: 1

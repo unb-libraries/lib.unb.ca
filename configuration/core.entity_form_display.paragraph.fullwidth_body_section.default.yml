@@ -6,7 +6,7 @@ dependencies:
     - field.field.paragraph.fullwidth_body_section.field_body
     - paragraphs.paragraphs_type.fullwidth_body_section
   module:
-    - text
+    - text_with_summary
 id: paragraph.fullwidth_body_section.default
 targetEntityType: paragraph
 bundle: fullwidth_body_section

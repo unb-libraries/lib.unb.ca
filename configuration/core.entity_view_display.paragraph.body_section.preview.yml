@@ -8,7 +8,7 @@ dependencies:
     - paragraphs.paragraphs_type.body_section
   module:
     - layout_builder
-    - text
+    - text_with_summary
 third_party_settings:
   layout_builder:
     enabled: false

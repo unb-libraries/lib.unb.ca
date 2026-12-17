@@ -3,12 +3,12 @@
 namespace Drupal\public_profile\Services;
 
 use Drupal\Core\Url;
-use Drupal\user\ToolbarLinkBuilder;
+use Drupal\toolbar\UserToolbarLinkBuilder as CoreUserToolbarLinkBuilder;
 
 /**
  * User toolbar link overrides.
  */
-class UserToolbarLinkBuilder extends ToolbarLinkBuilder {
+class UserToolbarLinkBuilder extends CoreUserToolbarLinkBuilder {
 
   /**
    * {@inheritdoc}

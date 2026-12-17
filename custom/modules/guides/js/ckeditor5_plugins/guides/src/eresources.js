@@ -14,6 +14,7 @@ import { Plugin } from 'ckeditor5/src/core';
 import { toWidget, Widget } from 'ckeditor5/src/widget';
 import { ButtonView } from 'ckeditor5/src/ui';
 import { DomEventObserver } from 'ckeditor5/src/engine';
+import eresourcesIcon from '../../../../icons/eresources.svg';
 import {
   atomicUpcast,
   escapeHtml,
@@ -127,8 +128,8 @@ export default class Eresources extends Plugin {
       const button = new ButtonView(locale);
       button.set({
         label: Drupal.t('e-Resources'),
+        icon: eresourcesIcon,
         tooltip: Drupal.t('Add or edit an e-Resources list'),
-        withText: true,
       });
       this.listenTo(button, 'execute', () => this.openDialog());
       return button;

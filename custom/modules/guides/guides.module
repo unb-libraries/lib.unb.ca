@@ -208,6 +208,25 @@ function guides_form_guide_form_alter(&$form, FormStateInterface $form_state, $f
 }
 
 /**
+ * Implements hook_field_widget_complete_WIDGET_TYPE_form_alter().
+ *
+ * Remove the Content/Behavior perspective tabs from paragraphs widgets on
+ * guides and guide categories; their paragraph types use no behavior plugins.
+ */
+function guides_field_widget_complete_paragraphs_form_alter(&$field_widget_complete_form, FormStateInterface $form_state, $context) {
+  if (!in_array($context['items']->getEntity()->getEntityTypeId(), ['guide', 'guide_category'], TRUE)) {
+    return;
+  }
+  if (isset($field_widget_complete_form['widget']['#prefix'])) {
+    $field_widget_complete_form['widget']['#prefix'] = preg_replace(
+      '#<ul class="paragraphs-tabs .*?</ul>#s',
+      '',
+      $field_widget_complete_form['widget']['#prefix']
+    );
+  }
+}
+
+/**
  * Implements hook_preprocess_page_title().
  */
 function guides_preprocess_page_title(&$variables) {
