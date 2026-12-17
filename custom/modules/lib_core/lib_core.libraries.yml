@@ -41,6 +41,7 @@ research-guides:
   js:
     js/guides-subject-select.js: {}
   dependencies:
+    - core/drupal
     - core/jquery
 
 table-row-check:
@@ -51,6 +52,7 @@ table-row-check:
   js:
     js/table-row-check.js: {}
   dependencies:
+    - core/drupal
     - core/jquery
 
 toolbar-overrides:
