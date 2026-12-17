@@ -26,6 +26,7 @@ module:
   ckeditor5_premium_features: 0
   ckeditor5_premium_features_wproofreader: 0
   ckeditor_codemirror: 0
+  color_field: 0
   colorbox: 0
   comment: 0
   config: 0
@@ -58,6 +59,7 @@ module:
   field_formatter_class: 0
   field_group: 0
   field_permissions: 0
+  field_ui: 0
   file: 0
   file_management: 0
   filter: 0

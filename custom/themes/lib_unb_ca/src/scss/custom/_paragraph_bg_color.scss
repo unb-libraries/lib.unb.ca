@@ -1,0 +1,22 @@
+// Full-width Body section: editor-selected background color.
+// The background-color and contrast class are set in
+// lib_unb_ca_preprocess_paragraph__fullwidth_body_section().
+.paragraph--type--fullwidth-body-section.has-bg-color {
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+
+  &.bg-color--dark {
+    color: $white;
+
+    h1, h2, h3, h4, h5, h6,
+    a,
+    a:hover,
+    a:focus {
+      color: $white;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}

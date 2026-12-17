@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.fullwidth_body_section.field_background_color
     - field.field.paragraph.fullwidth_body_section.field_body
     - paragraphs.paragraphs_type.fullwidth_body_section
   module:
@@ -20,4 +21,5 @@ content:
     weight: 0
     region: content
 hidden:
+  field_background_color: true
   search_api_excerpt: true

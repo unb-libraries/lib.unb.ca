@@ -1,0 +1,22 @@
+uuid: 431eb7c8-8bde-4cd3-b8ea-2885c87a484e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_background_color
+    - paragraphs.paragraphs_type.fullwidth_body_section
+  module:
+    - color_field
+id: paragraph.fullwidth_body_section.field_background_color
+field_name: field_background_color
+entity_type: paragraph
+bundle: fullwidth_body_section
+label: 'Background Color'
+description: 'Select a background color for this section.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  opacity: 0
+field_type: color_field_type

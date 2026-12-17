@@ -330,6 +330,7 @@
     "drupal/ckeditor5_plugin_pack": "^1",
     "drupal/ckeditor5_premium_features": "^1",
     "drupal/colorbox": "^2",
+    "drupal/color_field": "^3",
     "drupal/core": "^11",
     "drupal/core-composer-scaffold": "^11",
     "drupal/core-recommended": "^11",

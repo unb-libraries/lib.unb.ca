@@ -3,18 +3,30 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.fullwidth_body_section.field_background_color
     - field.field.paragraph.fullwidth_body_section.field_body
     - paragraphs.paragraphs_type.fullwidth_body_section
   module:
+    - color_field
+    - field_formatter_class
     - text_with_summary
 id: paragraph.fullwidth_body_section.default
 targetEntityType: paragraph
 bundle: fullwidth_body_section
 mode: default
 content:
+  field_background_color:
+    type: color_field_widget_box
+    weight: 0
+    region: content
+    settings:
+      default_colors: '#000000,#ffffff,#3b1738,#e6e9ea'
+    third_party_settings:
+      field_formatter_class:
+        class: ''
   field_body:
     type: text_textarea_with_summary
-    weight: 0
+    weight: 1
     region: content
     settings:
       rows: 9
