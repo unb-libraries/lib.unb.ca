@@ -318,7 +318,7 @@
     "drupal/admin_toolbar": "^3",
     "drupal/allowed_formats": "^3",
     "drupal/antibot": "^2",
-    "drupal/better_exposed_filters": "^7",
+    "drupal/better_exposed_filters": "^8",
     "drupal/block_field": "^1@RC",
     "drupal/bootstrap_barrio": "5.1.12",
     "drupal/cache_control_override": "^2",
