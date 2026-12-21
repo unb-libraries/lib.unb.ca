@@ -75,7 +75,14 @@ class FilterCKEditorEresources extends FilterBase implements ContainerFactoryPlu
           $node->parentNode->replaceChild($info, $node);
         }
         else {
-          $ids = explode(',', $ids);
+          $ids = array_values(array_filter(array_map('trim', explode(',', $ids)), 'strlen'));
+
+          // The rendered list depends on each referenced record, whatever its
+          // current status: a cancelled or unpublished record that comes back
+          // must make the list show it again.
+          $result->addCacheTags(array_map(function ($id) {
+            return 'eresources_record:' . $id;
+          }, $ids));
 
           $index = Index::load('eresources');
           $indexQuery = $index->query(['limit' => 1000]);
@@ -104,6 +111,10 @@ class FilterCKEditorEresources extends FilterBase implements ContainerFactoryPlu
             $list = $document->importNode($listHtml->documentElement, TRUE);
 
             $node->parentNode->replaceChild($list, $node);
+          }
+          else {
+            // Nothing to show: drop the tag rather than leave it in the page.
+            $node->parentNode->removeChild($node);
           }
         }
       }

@@ -51,6 +51,13 @@ class CategoryController extends ControllerBase {
       ];
     }
 
+    // The list depends on the category, on which guides are in it and what
+    // they link to, and on the status and type of every linked e-resource.
+    $build['#cache']['tags'] = array_merge(
+      $guide_category->getCacheTags(),
+      ['guide_list', 'eresources_record_list'],
+    );
+
     return $build;
   }
 
