@@ -15949,12 +15949,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/unb-libraries/drupal-addon.git",
-                "reference": "0f0eb5281170401fef22ef35be14085577b46146"
+                "reference": "c8f13d8c2222681b495fa7782fd97229312d3f9a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/unb-libraries/drupal-addon/zipball/0f0eb5281170401fef22ef35be14085577b46146",
-                "reference": "0f0eb5281170401fef22ef35be14085577b46146",
+                "url": "https://api.github.com/repos/unb-libraries/drupal-addon/zipball/c8f13d8c2222681b495fa7782fd97229312d3f9a",
+                "reference": "c8f13d8c2222681b495fa7782fd97229312d3f9a",
                 "shasum": ""
             },
             "type": "drupal-module",
@@ -15973,8 +15973,8 @@
                 "issues": "https://github.com/unb-libraries/drupal-addon/issues",
                 "source": "https://github.com/unb-libraries/drupal-addon/tree/11.x-1.x"
             },
-            "time": "2026-11-12T20:18:21+00:00",
-            "published-time": "2026-11-12T20:18:28+00:00"
+            "time": "2026-12-22T02:15:29+00:00",
+            "published-time": "2026-12-22T02:16:42+00:00"
         },
         {
             "name": "unb-libraries/fogbugz_api",
