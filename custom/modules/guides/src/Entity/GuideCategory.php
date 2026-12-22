@@ -15,7 +15,6 @@ use Drupal\custom_entity\Entity\UserCreatedInterface;
 use Drupal\custom_entity\Entity\UserEditedInterface;
 use Drupal\eresources\LocalResult;
 use Drupal\guides\Entity\GuideCategoryInterface;
-use Drupal\search_api\Entity\Index;
 
 /**
  * Defines a guide_category entity.
@@ -404,21 +403,16 @@ class GuideCategory extends ContentEntityBase implements GuideCategoryInterface,
       return [];
     }
 
-    $index = Index::load('eresources');
-    $indexQuery = $index->query(['limit' => 10000]);
-    $indexQuery->addCondition('id', $ids, 'IN');
-    $indexQuery->addCondition('status', TRUE);
-    $indexQuery->sort('title', 'ASC');
-    $results = $indexQuery->execute();
+    $records = array_filter(
+      $this->entityTypeManager()->getStorage('eresources_record')->loadMultiple($ids),
+      fn($record) => (bool) $record->get('status')->value
+    );
 
-    if ($results->getResultCount() != 0) {
-      $resources = array_map(function ($i) {
-        return new LocalResult($i);
-      }, $results->getResultItems());
-      return $resources;
-    }
+    $collator = new \Collator('en_CA');
+    $collator->setStrength(\Collator::PRIMARY);
+    uasort($records, fn($a, $b) => $collator->compare($a->label(), $b->label()) ?: $a->id() <=> $b->id());
 
-    return [];
+    return array_values(LocalResult::fromRecords($records));
   }
 
   /**

@@ -3,13 +3,13 @@
 namespace Drupal\guides\Plugin\Filter;
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\eresources\LocalResult;
 use Drupal\filter\FilterProcessResult;
 use Drupal\filter\Plugin\FilterBase;
-use Drupal\search_api\Entity\Index;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -31,11 +31,19 @@ class FilterCKEditorEresources extends FilterBase implements ContainerFactoryPlu
   protected $renderer;
 
   /**
+   * The entity type manager.
+   *
+   * @var \Drupal\Core\Entity\EntityTypeManagerInterface
+   */
+  protected $entityTypeManager;
+
+  /**
    * Class constructor.
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, RendererInterface $renderer) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, RendererInterface $renderer, EntityTypeManagerInterface $entity_type_manager) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
     $this->renderer = $renderer;
+    $this->entityTypeManager = $entity_type_manager;
   }
 
   /**
@@ -46,7 +54,8 @@ class FilterCKEditorEresources extends FilterBase implements ContainerFactoryPlu
       $configuration,
       $plugin_id,
       $plugin_definition,
-      $container->get('renderer')
+      $container->get('renderer'),
+      $container->get('entity_type.manager')
     );
   }
 
@@ -84,28 +93,22 @@ class FilterCKEditorEresources extends FilterBase implements ContainerFactoryPlu
             return 'eresources_record:' . $id;
           }, $ids));
 
-          $index = Index::load('eresources');
-          $indexQuery = $index->query(['limit' => 1000]);
-          $indexQuery->addCondition('id', $ids, 'IN');
-          $indexQuery->addCondition('metadata_local_license_status', 'C', '<>');
-          $indexQuery->addCondition('status', TRUE);
-          $results = $indexQuery->execute();
+          // Load the records directly rather than through Solr, so the list
+          // matches the records as soon as they are saved.
+          $records = array_filter(
+            $this->entityTypeManager->getStorage('eresources_record')->loadMultiple($ids),
+            fn($record) => $record->get('status')->value && $record->get('license_status')->value !== 'C'
+          );
 
-          if ($results->getResultCount() != 0) {
+          if (!empty($records)) {
             $options = [];
 
             $keyresources = $node->getAttribute('keyresources');
             $options['keyresources'] = (is_numeric($keyresources) ? $keyresources : 999);
             $options['headings'] = $node->getAttribute('noheadings') ? FALSE : TRUE;
 
-            $resources = array_map(function ($i) {
-              return new LocalResult($i);
-            }, $results->getResultItems());
-
-            $idMap = array_flip($ids);
-            usort($resources, function ($a, $b) use ($idMap) {
-              return $idMap[$a->getId()] <=> $idMap[$b->getId()];
-            });
+            // loadMultiple() keeps the order of the ids in the tag.
+            $resources = array_values(LocalResult::fromRecords($records));
 
             $listHtml = HTML::load($this->buildResourceList($resources, $options));
             $list = $document->importNode($listHtml->documentElement, TRUE);
