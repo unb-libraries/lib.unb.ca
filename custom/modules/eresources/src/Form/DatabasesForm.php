@@ -49,6 +49,10 @@ class DatabasesForm extends LocalFormBase implements KbFormInterface {
     $query = $storage->getQuery()->accessCheck(TRUE);
     $ids = $query->sort('title')->execute();
     $categoryList = $storage->loadMultiple($ids);
+    $form[$form_wrapper]['guide_wrapper']['#cache'] = [
+      'tags' => $storage->getEntityType()->getListCacheTags(),
+      'contexts' => ['user.permissions'],
+    ];
 
     $categories = [];
     foreach ($categoryList as $category) {
@@ -112,6 +116,7 @@ class DatabasesForm extends LocalFormBase implements KbFormInterface {
 
     $options = ['' => '- Select a Database -'];
     $options += self::getDatabaseList();
+    $form[$form_wrapper]['database_wrapper']['#cache']['tags'][] = 'eresources_record_list';
 
     $form[$form_wrapper]['database_wrapper']['database'] = [
       '#title' => '<span class="text-danger">OR</span> Browse for Databases by title',

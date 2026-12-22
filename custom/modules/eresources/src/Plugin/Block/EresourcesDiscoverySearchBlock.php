@@ -3,6 +3,7 @@
 namespace Drupal\eresources\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
+use Drupal\Core\Cache\Cache;
 use Drupal\eresources\Controller\RecordController;
 use Drupal\eresources\Form\TrialsForm;
 
@@ -145,8 +146,15 @@ class EresourcesDiscoverySearchBlock extends BlockBase {
     </div>
     ';
 
+    // Cacheability of the rendered forms and permalink bubbles up through the
+    // render context; the block itself varies by the selected tab or record
+    // and by the list of current trials.
     return [
       '#children' => $build,
+      '#cache' => [
+        'contexts' => $this->getCacheContexts(),
+        'tags' => $this->getCacheTags(),
+      ],
       '#attached' => [
         'library' => [
           'lib_core/accessible-accordion',
@@ -155,6 +163,23 @@ class EresourcesDiscoverySearchBlock extends BlockBase {
         ],
       ],
     ];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getCacheContexts() {
+    return Cache::mergeContexts(parent::getCacheContexts(), [
+      'url.query_args:form_id',
+      'url.query_args:id',
+    ]);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getCacheTags() {
+    return Cache::mergeTags(parent::getCacheTags(), TrialsForm::getTrialsCacheTags());
   }
 
 }

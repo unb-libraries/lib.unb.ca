@@ -75,6 +75,21 @@ function eresources_entity_invalidate_cache_tag(EntityInterface $entity) {
 }
 
 /**
+ * Implements hook_cron().
+ *
+ * Trials drop off the lists when their subscription end date passes, which
+ * no entity save will signal: invalidate the trials lists once a day.
+ */
+function eresources_cron() {
+  $state = \Drupal::state();
+  $today = date('Y-m-d');
+  if ($state->get('eresources.trials_date') !== $today) {
+    Cache::invalidateTags(['eresources_trials']);
+    $state->set('eresources.trials_date', $today);
+  }
+}
+
+/**
  * Implements hook_theme().
  */
 function eresources_theme($existing, $type, $theme, $path) {

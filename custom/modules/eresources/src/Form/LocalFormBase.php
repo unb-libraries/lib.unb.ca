@@ -41,8 +41,12 @@ class LocalFormBase extends FormBase {
     $form_state->setMethod('GET');
     $form_wrapper = $this->getKbFormId() . "_wrapper";
 
+    // The form only varies by the requested tab and search query.
     $form[$form_wrapper]['#cache'] = [
-      'max-age' => 0,
+      'contexts' => [
+        'url.query_args:form_id',
+        'url.query_args:query',
+      ],
     ];
 
     $form[$form_wrapper]['#after_build'] = ['::afterBuild'];
@@ -99,6 +103,9 @@ class LocalFormBase extends FormBase {
     $req = $this->getRequest()->query;
     $query = $req->get('query');
     if (!empty($query) && $this->getFormId() == $req->get('form_id')) {
+      // Search result pages are mostly one-off URLs: don't cache them.
+      $form[$form_wrapper]['#cache']['max-age'] = 0;
+
       // The wrapper for search results.
       $form[$form_wrapper]['search_results'] = [
         // Set the results to be below the form.

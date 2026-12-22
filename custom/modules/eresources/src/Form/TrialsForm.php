@@ -37,6 +37,8 @@ class TrialsForm extends FormBase {
       '#markup' => '<div class="alert alert-info" role="alert"><i class="fas fa-info-circle"></i> Trial resources are generally <b>NOT available from off-campus</b>. UNB Libraries <b>does not license</b> these products and therefore may not have access to all aspects of the product nor do we have full technical support.</div>',
     ];
 
+    $form['#cache']['tags'] = self::getTrialsCacheTags();
+
     $entries = $this->getTrials();
     if (empty($entries)) {
       $form['trials'] = [
@@ -65,6 +67,19 @@ class TrialsForm extends FormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
+  }
+
+  /**
+   * Cache tags for anything that lists current trials.
+   *
+   * Trials expire by date, so eresources_cron() invalidates
+   * "eresources_trials" once a day.
+   *
+   * @return string[]
+   *   Cache tags.
+   */
+  public static function getTrialsCacheTags() {
+    return ['eresources_record_list', 'eresources_trials'];
   }
 
   /**

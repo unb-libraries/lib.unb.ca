@@ -41,6 +41,10 @@ class ReferenceForm extends LocalFormBase implements KbFormInterface {
     $query = $storage->getQuery()->accessCheck(TRUE);
     $ids = $query->sort('title')->execute();
     $categoryList = $storage->loadMultiple($ids);
+    $form[$form_wrapper]['guide_wrapper']['#cache'] = [
+      'tags' => $storage->getEntityType()->getListCacheTags(),
+      'contexts' => ['user.permissions'],
+    ];
 
     $categories = [];
     foreach ($categoryList as $category) {

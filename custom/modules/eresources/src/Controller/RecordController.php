@@ -32,6 +32,10 @@ class RecordController extends ControllerBase {
     if ($result->getResultCount() == 0) {
       return [
         '#markup' => '<p class="mt-3"><span class="text-danger fas fa-exclamation-triangle"></span> It appears we no longer license this resource or you have followed an invalid resource number.</p><p>Try searching <a href="?form_id=eres_databases">Databases</a> or <a href="?form_id=eres_reference">e-Reference Materials</a> for alternatives.</p>',
+        '#cache' => [
+          // The record may be added or re-published later.
+          'tags' => ['eresources_record_list'],
+        ],
       ];
     }
 
@@ -43,6 +47,7 @@ class RecordController extends ControllerBase {
       '#debug' => $this->currentUser()->hasPermission('administer eresources_record entities'),
       '#cache' => [
         'tags' => $item->getOriginalObject()->getValue()->getCacheTags(),
+        'contexts' => ['user.permissions'],
       ],
     ];
   }
