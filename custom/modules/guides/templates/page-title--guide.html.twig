@@ -20,7 +20,7 @@
 {% if title %}
   <h1{{ title_attributes.addClass('d-flex justify-content-between title') }}>
     {{ title }}
-    <a class="btn btn-primary d-none d-lg-inline-block{% if askusStatus == 'available' %} askus-popup" href="//ca.libraryh3lp.com/chat/askus@chat.ca.libraryh3lp.com?title=Ask+Us&amp;theme=gota&amp;css=https://lib.unb.ca/modules/custom/unb_libraries_askus/css/libraryh3lp.unb.lib.css"{% else %}" href="//lib.unb.ca/help/ask-us"{% endif %}>Ask Us
+    <a class="btn btn-primary d-none d-lg-inline-block askus-title-link" href="//lib.unb.ca/help/ask-us" data-askus-chat="//ca.libraryh3lp.com/chat/askus@chat.ca.libraryh3lp.com?title=Ask+Us&amp;theme=gota&amp;css=https://lib.unb.ca/modules/custom/unb_libraries_askus/css/libraryh3lp.unb.lib.css">Ask Us
       <i class="fas fa-comments fa-lg"></i>
     </a>
   </h1>

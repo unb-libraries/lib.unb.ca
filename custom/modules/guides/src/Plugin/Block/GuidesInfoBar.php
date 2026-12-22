@@ -3,6 +3,7 @@
 namespace Drupal\guides\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Routing\CurrentRouteMatch;
@@ -72,12 +73,16 @@ class GuidesInfoBar extends BlockBase implements ContainerFactoryPluginInterface
    * {@inheritdoc}
    */
   public function build() {
-    $build = ['#cache' => ['max-age' => 0]];
+    $cacheability = (new CacheableMetadata())->addCacheContexts(['route']);
+    $build = [];
     if ($this->routeMatch->getRouteName() != 'entity.guide.canonical') {
+      $cacheability->applyTo($build);
       return $build;
     }
 
     $guide = $this->routeMatch->getParameter('guide');
+    $cacheability->addCacheableDependency($guide);
+    $cacheability->addCacheTags(['course_link_list']);
 
     $isPublished = $guide->get('status')->getString();
     $published = $isPublished ? 'a <em>published</em>' : 'an <em>unpublished</em>';
@@ -90,6 +95,7 @@ class GuidesInfoBar extends BlockBase implements ContainerFactoryPluginInterface
     $categories = [];
     foreach ($guide->get('guide_categories') as $category) {
       if ($category->entity) {
+        $cacheability->addCacheableDependency($category->entity);
         $categories[] = $category->entity->toLink()->toString();
       }
     }
@@ -145,6 +151,7 @@ class GuidesInfoBar extends BlockBase implements ContainerFactoryPluginInterface
     }
 
     $build['#markup'] = '<p class="alert alert-info"><span class="fas fa-certificate"></span> ' . $status . '.</p>';
+    $cacheability->applyTo($build);
     return $build;
   }
 

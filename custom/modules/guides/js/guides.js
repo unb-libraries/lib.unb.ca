@@ -13,6 +13,25 @@
                 return false;
             });
 
+            // The title's Ask Us link points to the help page; when chat is
+            // available, switch it to the chat pop-up. Done here rather than
+            // server-side so guide pages can be cached.
+            $(once('askus-title', 'a.askus-title-link[data-askus-chat]', context)).each(function() {
+                var $link = $(this);
+                $.ajax({
+                    crossDomain: true,
+                    dataType: 'xml',
+                    type: 'GET',
+                    url: 'https://ca.libraryh3lp.com/presence/jid/askus/chat.ca.libraryh3lp.com/xml',
+                    success: function(data) {
+                        if ($(data).find('resource:first').attr('show') === 'available') {
+                            $link.attr('href', $link.data('askus-chat')).addClass('askus-popup');
+                            Drupal.attachBehaviors($link.parent()[0], settings);
+                        }
+                    }
+                });
+            });
+
             $(once('guide-tabs', '#guide', context)).each(function() {
                 // Push tab hash to history when it is shown
                 $('#guide .Accordion-panel').on('show-guide-tab', function() {

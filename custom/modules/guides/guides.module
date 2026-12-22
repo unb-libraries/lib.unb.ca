@@ -241,9 +241,9 @@ function guides_preprocess_page_title(&$variables) {
  * Implements hook_preprocess_HOOK().
  */
 function guides_preprocess_page_title__guide(&$variables) {
+  // Ask Us chat presence is checked client-side (see js/guides.js) so the
+  // title, and the page, stay cacheable.
   $variables['title'] .= ' Guide';
-  $variables['askusStatus'] = _unb_libraries_askus_check_presence();
-  $variables['#cache'] = ['max-age' => 0];
 }
 
 /**
