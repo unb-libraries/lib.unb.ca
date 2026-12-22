@@ -10,6 +10,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\user\Entity\User;
 use Drupal\editor\Entity\Editor;
 use Drupal\views\ViewExecutable;
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Cache\RefinableCacheableDependencyInterface;
 
 /**
@@ -159,6 +160,14 @@ function template_preprocess_guide(array &$variables) {
  */
 function template_preprocess_guide_category(array &$variables) {
   $variables['guide_category'] = $variables['elements']['#guide_category'];
+
+  // The template's "Showing X of Y resources" totals count the e-resources
+  // linked from every published guide in the category, so they change when
+  // any guide or e-resource is saved.
+  $variables['#cache']['tags'] = Cache::mergeTags(
+    $variables['#cache']['tags'] ?? [],
+    ['guide_list', 'eresources_record_list'],
+  );
 }
 
 /**
