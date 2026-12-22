@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the eresources module.
+ */
+
+use Drupal\eresources\Entity\Record;
+
+/**
+ * Add last_harvested to eResources records, backfilled from changed.
+ */
+function eresources_update_10001() {
+  \Drupal::entityDefinitionUpdateManager()->installFieldStorageDefinition(
+    'last_harvested',
+    'eresources_record',
+    'eresources',
+    Record::lastHarvestedFieldDefinition()
+  );
+
+  // Until now every harvest re-saved every record, so changed is when each
+  // harvested record was last seen.
+  \Drupal::database()->update('eresources_record')
+    ->expression('last_harvested', 'changed')
+    ->condition('entry_uid', '', '<>')
+    ->execute();
+}

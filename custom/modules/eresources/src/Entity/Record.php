@@ -457,6 +457,8 @@ class Record extends ContentEntityBase implements ContentEntityInterface {
         'weight' => 0,
       ]);
 
+    $fields['last_harvested'] = static::lastHarvestedFieldDefinition();
+
     $fields['status'] = BaseFieldDefinition::create('boolean')
       ->setLabel(t('Mark as published'))
       ->setDescription(t('A boolean indicating whether the Record is published.'))
@@ -467,6 +469,21 @@ class Record extends ContentEntityBase implements ContentEntityInterface {
       ]);
 
     return $fields;
+  }
+
+  /**
+   * Definition of the last_harvested field.
+   *
+   * Shared with eresources_update_10001(), which installs it.
+   *
+   * @return \Drupal\Core\Field\BaseFieldDefinition
+   *   The field definition.
+   */
+  public static function lastHarvestedFieldDefinition() {
+    return BaseFieldDefinition::create('timestamp')
+      ->setLabel(t('Last Harvested'))
+      ->setDescription(t('When the record was last seen in a Knowledge Base harvest.'))
+      ->setRequired(FALSE);
   }
 
 }

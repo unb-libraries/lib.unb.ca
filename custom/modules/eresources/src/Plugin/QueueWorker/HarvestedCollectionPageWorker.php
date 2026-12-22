@@ -2,6 +2,7 @@
 
 namespace Drupal\eresources\Plugin\QueueWorker;
 
+use Drupal\Core\Database\Connection;
 use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Queue\QueueWorkerBase;
@@ -42,10 +43,18 @@ class HarvestedCollectionPageWorker extends QueueWorkerBase implements Container
   protected $oclcWorldCatSearchAuthorization;
 
   /**
+   * The database connection.
+   *
+   * @var \Drupal\Core\Database\Connection
+   */
+  protected $database;
+
+  /**
    * Class constructor.
    */
-  public function __construct(array $configuration, string $plugin_id, $plugin_definition, OclcApiManagerInterface $oclc_api_manager, OclcAuthorizationInterface $oclc_kb_authorizer, OclcAuthorizationInterface $oclc_worldcat_search_authorizer) {
+  public function __construct(array $configuration, string $plugin_id, $plugin_definition, OclcApiManagerInterface $oclc_api_manager, OclcAuthorizationInterface $oclc_kb_authorizer, OclcAuthorizationInterface $oclc_worldcat_search_authorizer, Connection $database) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
+    $this->database = $database;
 
     $this->oclcApiManager = $oclc_api_manager;
     $this->oclcKbAuthorization = $oclc_kb_authorizer;
@@ -59,7 +68,7 @@ class HarvestedCollectionPageWorker extends QueueWorkerBase implements Container
     $oclc_api_manager = $container->get('plugin.manager.oclc_api');
     $oclc_authorizer = $container->get('oclc_authorizer.worldcat_knowledge_base');
     $oclc_worldcat_search_authorizer = $container->get('oclc_authorizer.worldcat_search_v2');
-    return new static($configuration, $plugin_id, $plugin_definition, $oclc_api_manager, $oclc_authorizer, $oclc_worldcat_search_authorizer);
+    return new static($configuration, $plugin_id, $plugin_definition, $oclc_api_manager, $oclc_authorizer, $oclc_worldcat_search_authorizer, $container->get('database'));
   }
 
   /**
@@ -121,34 +130,84 @@ class HarvestedCollectionPageWorker extends QueueWorkerBase implements Container
           }
         }
 
-        // Add or update record.
+        // Add or update record. Only save when something changed: a save
+        // invalidates every cached page showing the record (guides, category
+        // pages) and re-indexes it in Solr.
         $query = $storage->getQuery()->accessCheck(TRUE);
         $ids = $query->condition('entry_uid', $entry->{'kb:entry_uid'})->execute();
         if (!empty($ids)) {
-          $id = reset($ids);
-          $entity = $storage->load($id);
+          $entity = $storage->load(reset($ids));
+          $oclcnumChanged = !$this->isSameValue($entity, 'oclcnum', $fields['oclcnum']);
+          $changed = FALSE;
           foreach ($fields as $key => $value) {
-            $entity->set($key, $value);
+            if (!$this->isSameValue($entity, $key, $value)) {
+              $entity->set($key, $value);
+              $changed = TRUE;
+            }
           }
-          $entity->set('changed', $now->getTimestamp());
         }
         else {
           $fields['kb_data_type'] = $collection->getKbDataType();
           $entity = $storage->create($fields);
+          $oclcnumChanged = TRUE;
+          $changed = TRUE;
         }
-        $entity->save();
 
-        $this->updateOclcMetadata($entity);
+        if ($this->updateOclcMetadata($entity, $oclcnumChanged)) {
+          $changed = TRUE;
+        }
+
+        if ($changed) {
+          $entity->set('changed', $now->getTimestamp());
+          $entity->set('last_harvested', $now->getTimestamp());
+          $entity->save();
+        }
+        else {
+          // Record that the entry is still in the KB without a full save.
+          $this->database->update('eresources_record')
+            ->fields(['last_harvested' => $now->getTimestamp()])
+            ->condition('id', $entity->id())
+            ->execute();
+          $storage->resetCache([$entity->id()]);
+        }
       }
     }
   }
 
   /**
-   * Pull extra metadata from OCLC APIs.
+   * Whether a record's field already holds a harvested value.
+   *
+   * @param \Drupal\Core\Entity\FieldableEntityInterface $entity
+   *   The record.
+   * @param string $field
+   *   The field name.
+   * @param mixed $value
+   *   The harvested value.
+   *
+   * @return bool
+   *   TRUE if the stored value is the same.
    */
-  private function updateOclcMetadata($entity) {
+  private function isSameValue($entity, $field, $value) {
+    if (is_bool($value)) {
+      $value = (int) $value;
+    }
+    return $entity->get($field)->getString() === (string) ($value ?? '');
+  }
+
+  /**
+   * Pull extra metadata from OCLC APIs, without saving the record.
+   *
+   * Only fetched when the record has no description yet or its OCN changed.
+   *
+   * @return bool
+   *   TRUE if the record was changed.
+   */
+  private function updateOclcMetadata($entity, $oclcnumChanged) {
     if (empty($entity->oclcnum->getString())) {
-      return;
+      return FALSE;
+    }
+    if (!$oclcnumChanged && !$entity->get('oclc_description')->isEmpty()) {
+      return FALSE;
     }
 
     $searchApi = $this->oclcApi('worldcat_search_v2', ['authorization' => $this->oclcWorldCatSearchAuthorization]);
@@ -158,16 +217,19 @@ class HarvestedCollectionPageWorker extends QueueWorkerBase implements Container
       if (!preg_match('/[\?\!\.]$/', $text)) {
         $text .= '.';
       }
-      $entity->set(
-        'oclc_description',
-        [
-          'value' => $text,
-          'format' => 'plain_text',
-        ]
-      );
+      if ($entity->get('oclc_description')->value !== $text) {
+        $entity->set(
+          'oclc_description',
+          [
+            'value' => $text,
+            'format' => 'plain_text',
+          ]
+        );
+        return TRUE;
+      }
     }
 
-    $entity->save();
+    return FALSE;
   }
 
 }

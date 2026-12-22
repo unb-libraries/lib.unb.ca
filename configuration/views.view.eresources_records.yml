@@ -2337,15 +2337,15 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        changed:
-          id: changed
+        last_harvested:
+          id: last_harvested
           table: eresources_record
-          field: changed
+          field: last_harvested
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: eresources_record
-          entity_field: changed
+          entity_field: last_harvested
           plugin_id: date
           operator: '<='
           value:
