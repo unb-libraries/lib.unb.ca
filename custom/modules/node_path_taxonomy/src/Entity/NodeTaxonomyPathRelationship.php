@@ -255,6 +255,10 @@ class NodeTaxonomyPathRelationship extends ConfigEntityBase implements NodeTaxon
    */
   public static function getPaths($node_type) {
     $node_path_taxonomy = NodeTaxonomyPathRelationship::loadByNodeType(($node_type));
+    if (empty($node_path_taxonomy)) {
+      // No path taxonomy is configured for this bundle.
+      return [];
+    }
     $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($node_path_taxonomy, 0, NULL, TRUE);
     $options = [];
 
