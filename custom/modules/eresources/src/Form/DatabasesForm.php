@@ -3,6 +3,7 @@
 namespace Drupal\eresources\Form;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\eresources\Entity\Record;
 use Drupal\search_api\Entity\Index;
 
 /**
@@ -116,7 +117,7 @@ class DatabasesForm extends LocalFormBase implements KbFormInterface {
 
     $options = ['' => '- Select a Database -'];
     $options += self::getDatabaseList();
-    $form[$form_wrapper]['database_wrapper']['#cache']['tags'][] = 'eresources_record_list';
+    $form[$form_wrapper]['database_wrapper']['#cache']['tags'][] = Record::DATABASE_LIST_CACHE_TAG;
 
     $form[$form_wrapper]['database_wrapper']['database'] = [
       '#title' => '<span class="text-danger">OR</span> Browse for Databases by title',

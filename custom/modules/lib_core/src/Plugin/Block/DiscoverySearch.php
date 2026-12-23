@@ -5,6 +5,7 @@ namespace Drupal\lib_core\Plugin\Block;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Cache\Cache;
+use Drupal\eresources\Entity\Record;
 use Drupal\eresources\Form\DatabasesForm;
 use GuzzleHttp\Exception\GuzzleException;
 
@@ -102,7 +103,7 @@ class DiscoverySearch extends BlockBase {
    * {@inheritdoc}
    */
   public function getCacheTags() {
-    return Cache::mergeTags(parent::getCacheTags(), ['eresources_database_title']);
+    return Cache::mergeTags(parent::getCacheTags(), [Record::DATABASE_LIST_CACHE_TAG]);
   }
 
   /**

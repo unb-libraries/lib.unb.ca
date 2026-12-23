@@ -2,6 +2,8 @@
 
 namespace Drupal\eresources\Entity;
 
+use Drupal\Core\Cache\Cache;
+use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\lib_unb_custom_entity\Entity\ContentEntityBase;
@@ -45,6 +47,60 @@ use Drupal\lib_unb_custom_entity\Entity\ContentEntityInterface;
  * )
  */
 class Record extends ContentEntityBase implements ContentEntityInterface {
+
+  /**
+   * Cache tag for lists of database titles.
+   *
+   * The databases dropdown is in the site header, so this tag is on nearly
+   * every cached page: it is only invalidated when the list itself changes.
+   *
+   * @see \Drupal\eresources\Form\DatabasesForm::getDatabaseList()
+   */
+  const DATABASE_LIST_CACHE_TAG = 'eresources_database_title';
+
+  /**
+   * Whether the record appears in the list of database titles.
+   *
+   * Mirrors the conditions of DatabasesForm::getDatabaseList().
+   *
+   * @return bool
+   *   TRUE if the record is a published, harvested database.
+   */
+  public function isInDatabaseList() {
+    $types = array_map('trim', explode(',', strtoupper($this->get('kb_data_type')->value ?? '')));
+    return $this->get('status')->value
+      && !$this->get('is_local')->value
+      && !$this->get('entry_uid')->isEmpty()
+      && in_array('DATA', $types);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function postSave(EntityStorageInterface $storage, $update = TRUE) {
+    parent::postSave($storage, $update);
+
+    $original = $update ? $this->getOriginal() : NULL;
+    $was = $original && $original->isInDatabaseList();
+    $is = $this->isInDatabaseList();
+    if ($was !== $is || ($is && $original->label() !== $this->label())) {
+      Cache::invalidateTags([self::DATABASE_LIST_CACHE_TAG]);
+    }
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function postDelete(EntityStorageInterface $storage, array $entities) {
+    parent::postDelete($storage, $entities);
+
+    foreach ($entities as $entity) {
+      if ($entity->isInDatabaseList()) {
+        Cache::invalidateTags([self::DATABASE_LIST_CACHE_TAG]);
+        break;
+      }
+    }
+  }
 
   /**
    * {@inheritDoc}
