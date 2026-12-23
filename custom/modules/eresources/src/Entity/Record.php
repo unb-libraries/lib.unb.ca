@@ -59,6 +59,37 @@ class Record extends ContentEntityBase implements ContentEntityInterface {
   const DATABASE_LIST_CACHE_TAG = 'eresources_database_title';
 
   /**
+   * Known KB data types, which kb_data_type holds as a comma-separated list.
+   *
+   * @var string[]
+   */
+  const KB_DATA_TYPES = [
+    'DATA', 'REF', 'JOUR', 'EBOOKS', 'NEWS', 'VIDEO', 'PHYS', 'TRIAL', 'ALUMNI',
+  ];
+
+  /**
+   * Normalizes a list of KB data types: "REF, ebooks,REF" -> "REF,EBOOKS".
+   *
+   * @param string|null $value
+   *   A comma-separated list of types.
+   *
+   * @return string
+   *   The types uppercased, trimmed and de-duplicated, in their first order.
+   */
+  public static function normalizeKbDataType($value) {
+    $types = array_filter(array_map('trim', explode(',', strtoupper($value ?? ''))), 'strlen');
+    return implode(',', array_unique($types));
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function preSave(EntityStorageInterface $storage) {
+    parent::preSave($storage);
+    $this->set('kb_data_type', static::normalizeKbDataType($this->get('kb_data_type')->value));
+  }
+
+  /**
    * Whether the record appears in the list of database titles.
    *
    * Mirrors the conditions of DatabasesForm::getDatabaseList().
@@ -67,7 +98,7 @@ class Record extends ContentEntityBase implements ContentEntityInterface {
    *   TRUE if the record is a published, harvested database.
    */
   public function isInDatabaseList() {
-    $types = array_map('trim', explode(',', strtoupper($this->get('kb_data_type')->value ?? '')));
+    $types = explode(',', static::normalizeKbDataType($this->get('kb_data_type')->value));
     return $this->get('status')->value
       && !$this->get('is_local')->value
       && !$this->get('entry_uid')->isEmpty()
@@ -134,9 +165,17 @@ class Record extends ContentEntityBase implements ContentEntityInterface {
       ])
       ->setDisplayConfigurable('form', TRUE);
 
+    $types = implode('|', static::KB_DATA_TYPES);
     $fields['kb_data_type'] = BaseFieldDefinition::create('string')
       ->setLabel(t('KB Data Type'))
+      ->setDescription(t('Comma-separated list of: @types.', ['@types' => implode(', ', static::KB_DATA_TYPES)]))
       ->setRequired(TRUE)
+      ->addPropertyConstraints('value', [
+        'Regex' => [
+          'pattern' => "/^\\s*({$types})\\s*(,\\s*({$types})\\s*)*$/i",
+          'message' => 'KB Data Type must be a comma-separated list of: ' . implode(', ', static::KB_DATA_TYPES) . '.',
+        ],
+      ])
       ->setSettings(
         [
           'default_value' => '',

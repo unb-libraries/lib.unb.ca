@@ -25,3 +25,30 @@ function eresources_update_10001() {
     ->condition('entry_uid', '', '<>')
     ->execute();
 }
+
+/**
+ * Normalize kb_data_type values (case, spacing, duplicates).
+ */
+function eresources_update_10002(&$sandbox) {
+  $storage = \Drupal::entityTypeManager()->getStorage('eresources_record');
+  $rows = \Drupal::database()->select('eresources_record', 'r')
+    ->fields('r', ['id', 'kb_data_type'])
+    ->execute()
+    ->fetchAllKeyed();
+
+  $ids = [];
+  foreach ($rows as $id => $value) {
+    if (Record::normalizeKbDataType($value) !== $value) {
+      $ids[] = $id;
+    }
+  }
+
+  // Saving normalizes the value in Record::preSave(), and re-indexes the
+  // record and invalidates its cache tags.
+  foreach ($storage->loadMultiple($ids) as $record) {
+    $record->save();
+  }
+
+  return t('Normalized KB data type on @count records.', ['@count' => count($ids)]);
+}
+
