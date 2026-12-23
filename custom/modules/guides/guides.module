@@ -274,3 +274,112 @@ function guides_editor_js_settings_alter(array &$settings) {
     $settings['editor']['formats'][$name]['editorSettings']['autoParagraph'] = FALSE;
   }
 }
+
+/**
+ * Implements hook_form_FORM_ID_alter() for eres_databases.
+ *
+ * Adds a "browse by subject" dropdown of guide categories to the e-Resources
+ * databases search.
+ */
+function guides_form_eres_databases_alter(&$form, FormStateInterface $form_state, $form_id) {
+  _guides_eresources_add_subject_browser($form['databases_wrapper'], _guides_eresources_subject_browser(
+    'Browse for Databases by subject',
+    'database-guide',
+    ['custom-select', 'form-control', 'selectize'],
+    ['form-row', 'flex-sm-nowrap']
+  ));
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for eres_reference.
+ *
+ * Adds a "browse by subject" dropdown of guide categories to the e-Resources
+ * reference search.
+ */
+function guides_form_eres_reference_alter(&$form, FormStateInterface $form_state, $form_id) {
+  _guides_eresources_add_subject_browser($form['reference_wrapper'], _guides_eresources_subject_browser(
+    'Browse Reference Materials by subject',
+    'reference-guide',
+    ['selectize', 'form-control'],
+    ['form-row', 'flex-sm-nowrap', 'mb-0']
+  ));
+}
+
+/**
+ * Inserts the subject dropdown right after the search form's description.
+ *
+ * @param array $wrapper
+ *   The e-Resources search form wrapper.
+ * @param array $browser
+ *   The dropdown, from _guides_eresources_subject_browser().
+ */
+function _guides_eresources_add_subject_browser(array &$wrapper, array $browser) {
+  $position = array_search('info', array_keys($wrapper), TRUE);
+  $position = $position === FALSE ? count($wrapper) : $position + 1;
+  $wrapper = array_slice($wrapper, 0, $position, TRUE)
+    + ['guide_wrapper' => $browser]
+    + array_slice($wrapper, $position, NULL, TRUE);
+}
+
+/**
+ * Builds a dropdown of guide categories that links to each category page.
+ *
+ * @param string $title
+ *   The dropdown label.
+ * @param string $id
+ *   The dropdown's HTML id; the GO button gets "{$id}-submit".
+ * @param string[] $select_classes
+ *   Classes for the dropdown.
+ * @param string[] $wrapper_classes
+ *   Classes for the wrapping container.
+ *
+ * @return array
+ *   A render array.
+ */
+function _guides_eresources_subject_browser($title, $id, array $select_classes, array $wrapper_classes) {
+  $storage = \Drupal::entityTypeManager()->getStorage('guide_category');
+  $ids = $storage->getQuery()->accessCheck(TRUE)->sort('title')->execute();
+
+  $categories = [];
+  foreach ($storage->loadMultiple($ids) as $category) {
+    $categories[$category->toUrl()->toString()] = $category->label();
+  }
+
+  return [
+    '#type' => 'container',
+    '#attributes' => ['class' => $wrapper_classes],
+    '#weight' => 0,
+    '#cache' => [
+      'tags' => $storage->getEntityType()->getListCacheTags(),
+      'contexts' => ['user.permissions'],
+    ],
+    'guide' => [
+      '#title' => $title,
+      '#type' => 'select',
+      '#options' => ['' => '- Select a Subject -'] + $categories,
+      '#attributes' => [
+        'class' => $select_classes,
+        'name' => '',
+        'id' => $id,
+      ],
+      '#option_attributes' => [
+        0 => ['aria-disabled' => 'true'],
+      ],
+      '#weight' => 0,
+    ],
+    'actions' => [
+      '#type' => 'actions',
+      '#weight' => 0,
+      'submit_button' => [
+        '#type' => 'html_tag',
+        '#tag' => 'input',
+        '#attributes' => [
+          'class' => ['btn', 'btn-primary', 'form-control'],
+          'id' => $id . '-submit',
+          'type' => 'button',
+          'value' => t('GO'),
+        ],
+      ],
+    ],
+  ];
+}
